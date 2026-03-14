@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ProSale® Staff</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1B2A4A; --navy-d:#111c30; --navy-l:#243660;
+  --red:#C0392B; --red-d:#962d22; --red-pale:#FDECEA;
+  --white:#fff; --off:#F8F6F3; --light:#EDE8E0;
+  --gray:#787068; --mid:#C8C0B4; --black:#0F0F0F;
+  --green:#1a7a3a; --green-pale:#e8f5ee;
+  --amber:#d4870a; --amber-pale:#fef3e2;
+  --purple:#6B3FA0; --purple-pale:#F0EAF8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--black);min-height:100vh;}
+.view{display:none;}.view.active{display:block;}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:.55rem 1.4rem;flex-wrap:wrap;gap:.3rem;}
+.tlogo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:900;color:var(--white);letter-spacing:-.3px;}
+.tlogo span{color:var(--red);}
+.tlogo sub{font-size:.55rem;color:rgba(255,255,255,.35);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:1px;text-transform:uppercase;vertical-align:middle;margin-left:.3rem;}
+.tnav{display:flex;gap:3px;}
+.tvbtn{padding:.33rem .8rem;font-size:.68rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;border:1.5px solid rgba(255,255,255,.18);color:rgba(255,255,255,.55);background:transparent;font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap;}
+.tvbtn:hover,.tvbtn.on{background:var(--red);border-color:var(--red);color:var(--white);}
+
+/* ── ADMIN LAYOUT ── */
+.admin-wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 44px);}
+.sidebar{background:var(--navy-d);padding:.9rem 0;display:flex;flex-direction:column;}
+.sb-sec{font-size:.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.2);padding:0 1rem;margin:.7rem 0 .25rem;}
+.snav{display:flex;align-items:center;gap:.55rem;padding:.58rem 1rem;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.45);cursor:pointer;transition:all .2s;border-left:3px solid transparent;}
+.snav:hover{color:var(--white);background:rgba(255,255,255,.04);}
+.snav.on{color:var(--white);background:rgba(255,255,255,.07);border-left-color:var(--red);}
+.snav-sep{height:1px;background:rgba(255,255,255,.05);margin:.4rem 0;}
+.amain{background:var(--off);overflow-y:auto;}
+.apanel{display:none;padding:1.8rem 2rem;}.apanel.on{display:block;}
+.ahead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;flex-wrap:wrap;gap:.9rem;}
+.atitle{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--navy);}
+.asub{font-size:.78rem;color:var(--gray);margin-top:.18rem;}
+
+/* ── BUTTONS ── */
+.abtn{padding:.5rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:.3rem;}
+.ab-red{background:var(--red);color:var(--white);}.ab-red:hover{background:var(--red-d);}
+.ab-navy{background:var(--navy);color:var(--white);}.ab-navy:hover{background:var(--navy-d);}
+.ab-green{background:var(--green);color:var(--white);}.ab-green:hover{background:#155e2c;}
+.ab-amber{background:var(--amber);color:var(--white);}.ab-amber:hover{background:#a86a08;}
+.ab-outline{background:transparent;border:1.5px solid var(--navy);color:var(--navy);}.ab-outline:hover{background:var(--navy);color:var(--white);}
+.ab-sm{padding:.32rem .72rem;font-size:.64rem;}
+
+/* ── FORMS ── */
+.fcard{background:var(--white);border:1px solid var(--light);padding:1.4rem;margin-bottom:1.1rem;}
+.fcard-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.9rem;padding-bottom:.6rem;border-bottom:1px solid var(--light);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem;}
+.frow.full{grid-template-columns:1fr;}
+.flbl{font-size:.63rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gray);margin-bottom:.26rem;display:block;}
+.finp,.fsel{width:100%;padding:.68rem .88rem;border:1.5px solid var(--light);font-family:'DM Sans',sans-serif;font-size:.86rem;color:var(--black);background:var(--white);outline:none;transition:border-color .2s;}
+.finp:focus,.fsel:focus{border-color:var(--red);}
+.tswitch{position:relative;width:40px;height:22px;flex-shrink:0;}
+.tswitch input{opacity:0;width:0;height:0;}
+.tslider{position:absolute;inset:0;background:var(--mid);cursor:pointer;transition:.3s;border-radius:22px;}
+.tslider::before{content:'';position:absolute;height:16px;width:16px;left:3px;bottom:3px;background:var(--white);transition:.3s;border-radius:50%;}
+.tswitch input:checked+.tslider{background:var(--green);}
+.tswitch input:checked+.tslider::before{transform:translateX(18px);}
+
+/* ── STATS ── */
+.stats-row{display:grid;gap:2px;margin-bottom:1.4rem;}
+.stat-card{background:var(--white);padding:.9rem 1.1rem;border-top:3px solid var(--red);}
+.stat-card.green-top{border-top-color:var(--green);}
+.stat-card.navy-top{border-top-color:var(--navy);}
+.stat-card.amber-top{border-top-color:var(--amber);}
+.stat-card.purple-top{border-top-color:var(--purple);}
+.sc-num{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--navy);}
+.sc-lbl{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--mid);margin-top:.1rem;}
+
+/* ── TABLES ── */
+.qtable{width:100%;border-collapse:collapse;}
+.qtable th{text-align:left;padding:.5rem .75rem;font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);background:var(--off);border-bottom:2px solid var(--light);}
+.qtable td{padding:.62rem .75rem;font-size:.8rem;border-bottom:1px solid var(--light);vertical-align:middle;}
+.qtable tr:last-child td{border:none;}.qtable tr:hover td{background:var(--off);}
+.badge{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.16rem .48rem;}
+.b-manager{background:#E8EDF5;color:var(--navy);}
+.b-employee{background:var(--green-pale);color:var(--green);}
+.b-sched{background:var(--amber-pale);color:var(--amber);}
+.b-in{background:var(--green-pale);color:var(--green);}
+.b-done{background:var(--light);color:var(--gray);}
+.b-ovr{background:var(--red-pale);color:var(--red);}
+.act{display:flex;gap:.28rem;flex-wrap:wrap;}
+
+/* ── SHIFT CARDS ── */
+.shift-card{background:var(--white);border:1px solid var(--light);padding:.88rem 1.1rem;margin-bottom:4px;display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;}
+.shift-card:hover{border-color:var(--mid);}
+.sdot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.sdot-sched{background:var(--amber);}.sdot-in{background:var(--green);}.sdot-done{background:var(--mid);}
+.shift-name{font-weight:700;color:var(--navy);font-size:.86rem;flex:1;min-width:110px;}
+.shift-role{font-size:.62rem;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);margin-left:.3rem;}
+.shift-time{font-size:.7rem;font-weight:700;letter-spacing:.4px;padding:.26rem .62rem;background:var(--off);border:1px solid var(--light);color:var(--navy);}
+.shift-loc{font-size:.7rem;color:var(--gray);}
+.shift-status{font-size:.68rem;font-weight:700;margin-left:auto;}
+
+/* ── TIME LOG ── */
+.tlog-grid{display:grid;grid-template-columns:1.4fr .9fr 1fr 1fr .8fr auto;gap:.4rem;align-items:center;padding:.65rem .8rem;border-bottom:1px solid var(--light);font-size:.79rem;}
+.tlog-grid:last-child{border:none;}
+.tlog-hdr{font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);background:var(--off);border-bottom:2px solid var(--light);}
+
+/* ── PIN PAD ── */
+.emp-bg{min-height:calc(100vh - 44px);background:var(--navy);display:flex;align-items:center;justify-content:center;padding:2rem 1rem;}
+.emp-wrap{width:100%;max-width:340px;}
+.pin-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:1.4rem;}
+.pin-display{font-size:2rem;letter-spacing:.55rem;text-align:center;color:var(--white);font-family:'Playfair Display',serif;min-height:2.4rem;margin-bottom:.9rem;}
+.pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:5px;}
+.pin-btn{padding:.95rem;font-size:1.22rem;font-weight:700;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);color:var(--white);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.pin-btn:hover{background:rgba(255,255,255,.17);}
+.pin-btn:active{background:var(--red);transform:scale(.95);}
+.pin-clear{color:rgba(255,255,255,.4);font-size:.7rem;letter-spacing:.5px;}
+.pin-del{color:var(--amber);}
+.pin-submit{width:100%;padding:.88rem;border:none;background:var(--red);color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:.5rem;}
+.pin-submit:hover{background:var(--red-d);}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.2);border-top-color:var(--white);border-radius:50%;animation:spin .8s linear infinite;display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tog-row{display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;background:var(--off);border:1px solid var(--light);}
+.tswitch{position:relative;width:42px;height:23px;flex-shrink:0;}
+.tswitch input{opacity:0;width:0;height:0;}
+.tslider{position:absolute;inset:0;background:var(--mid);cursor:pointer;transition:.3s;border-radius:23px;}
+.tslider::before{content:'';position:absolute;height:17px;width:17px;left:3px;bottom:3px;background:var(--white);transition:.3s;border-radius:50%;}
+.tswitch input:checked+.tslider{background:var(--green);}
+.tswitch input:checked+.tslider::before{transform:translateX(19px);}
+
+/* ── MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;align-items:center;justify-content:center;padding:1rem;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--white);max-width:460px;width:100%;padding:2rem;}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:1.1rem;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.4rem;right:1.4rem;background:var(--navy);color:var(--white);padding:.75rem 1.1rem;font-size:.8rem;font-weight:600;z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s;max-width:290px;border-left:4px solid var(--red);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ── CATEGORIES ── */
+.cat-badge{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:.2rem .55rem;color:#fff;border-radius:2px;}
+.cat-color-btn{width:26px;height:26px;border:2.5px solid transparent;cursor:pointer;border-radius:3px;transition:all .15s;}
+.cat-color-btn.on{border-color:var(--black);transform:scale(1.15);}
+.cat-row{display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--light);font-size:.82rem;}
+.cat-row:last-child{border:none;}
+.cat-row-name{flex:1;font-weight:600;color:var(--navy);}
+.cat-row-scope{font-size:.7rem;color:var(--gray);}
+.cat-row-notes{font-size:.72rem;color:var(--mid);font-style:italic;}
+
+/* ── REPORTS ── */
+.rpt-block{background:var(--white);border:1px solid var(--light);margin-bottom:.8rem;overflow:hidden;}
+.rpt-hdr{background:var(--navy);color:var(--white);padding:.75rem 1.1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem;}
+.rpt-hdr-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;}
+.rpt-hdr-meta{font-size:.72rem;color:rgba(255,255,255,.6);display:flex;gap:1rem;flex-wrap:wrap;}
+.rpt-hdr-meta span{white-space:nowrap;}
+.rpt-detail{padding:.5rem 0;}
+.rpt-row{display:flex;justify-content:space-between;align-items:center;padding:.38rem 1.1rem;border-bottom:1px solid var(--light);font-size:.8rem;gap:.5rem;}
+.rpt-row:last-child{border:none;}
+.rpt-lbl{color:var(--gray);flex:1;}
+.rpt-val{font-weight:600;color:var(--navy);text-align:right;}
+.rpt-total{background:var(--off);border-top:2px solid var(--light);padding:.6rem 1.1rem;display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--navy);}
+.rpt-grand{background:var(--navy);color:var(--white);padding:.75rem 1.1rem;display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;}
+.rpt-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:1.2rem;}
+.rpt-stat{background:var(--white);padding:.9rem 1.1rem;border-top:3px solid var(--navy);}
+.rpt-stat.green{border-top-color:var(--green);}
+.rpt-stat.amber{border-top-color:var(--amber);}
+.rpt-stat-n{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--navy);}
+.rpt-stat-l{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--mid);margin-top:.1rem;}
+.pay-period-bar{background:var(--navy);color:var(--white);padding:.65rem 1.2rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.5rem;}
+.pay-period-bar-lbl{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;}
+.pay-period-bar-sub{font-size:.72rem;color:rgba(255,255,255,.55);}
+.roster-rate{font-size:.75rem;color:var(--gray);margin-top:.1rem;}
+@media print{
+  .topbar,.sidebar,.tvbtn,.abtn,.toast,.modal-bg{display:none!important;}
+  .admin-wrap{grid-template-columns:1fr!important;}
+  .amain{overflow:visible!important;}
+  .apanel{display:block!important;}
+  .apanel:not(.on){display:none!important;}
+  body{background:#fff!important;}
+  .fcard{box-shadow:none!important;}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .admin-wrap{grid-template-columns:1fr;}
+  .sidebar{flex-direction:row;overflow-x:auto;padding:.3rem 0;}
+  .snav{padding:.45rem .65rem;font-size:.68rem;border-left:none;border-bottom:3px solid transparent;}
+  .snav.on{border-left:none;border-bottom-color:var(--red);}
+  .frow{grid-template-columns:1fr;}
+  .tlog-grid{grid-template-columns:1fr 1fr;}.tlog-grid span:nth-child(n+3){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tlogo">Pro<span>Sale</span>®<sub>Staff</sub></div>
+  <div class="tnav">
+    <button class="tvbtn on" onclick="showView('admin')">⚙️ Admin</button>
+    <button class="tvbtn" onclick="showView('employee')">🔑 Clock In/Out</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN VIEW
+═══════════════════════════════════════ -->
+<div id="view-admin" class="view active">
+  <div class="admin-wrap">
+    <div class="sidebar">
+      <div class="sb-sec">Scheduling</div>
+      <div class="snav on" onclick="showPanel('dashboard',this)"><span>📊</span> Dashboard</div>
+      <div class="snav" onclick="showPanel('scheduler',this)"><span>📆</span> Shift Scheduler</div>
+      <div class="snav-sep"></div>
+      <div class="sb-sec">Records</div>
+      <div class="snav" onclick="showPanel('timeclock',this)"><span>⏱</span> Time Clock Log</div>
+      <div class="snav-sep"></div>
+      <div class="sb-sec">Reports</div>
+      <div class="snav" onclick="showPanel('report-payroll',this)"><span>💵</span> Payroll Report</div>
+      <div class="snav" onclick="showPanel('report-employee',this)"><span>👤</span> Employee Report</div>
+      <div class="snav" onclick="showPanel('report-job',this)"><span>🏠</span> Job Report</div>
+      <div class="snav-sep"></div>
+      <div class="sb-sec">Staff</div>
+      <div class="snav" onclick="showPanel('roster',this)"><span>👥</span> Staff Roster</div>
+      <div class="snav" onclick="showPanel('categories',this)"><span>🏷️</span> Job Categories</div>
+      <div class="snav" onclick="showPanel('settings',this)"><span>⚙️</span> Settings</div>
+      <div class="snav-sep"></div>
+      <div class="snav" onclick="showView('employee')"><span>🔑</span> Employee Clock</div>
+    </div>
+
+    <div class="amain">
+
+      <!-- DASHBOARD -->
+      <div id="panel-dashboard" class="apanel on">
+        <div class="ahead">
+          <div><div class="atitle">Dashboard</div><div class="asub" id="dash-sale-name">No sale configured</div></div>
+          <button class="abtn ab-outline ab-sm" onclick="showPanel('settings', document.querySelector('.snav:last-of-type'))">⚙️ Settings</button>
+        </div>
+        <div class="stats-row" style="grid-template-columns:repeat(4,1fr);">
+          <div class="stat-card green-top"><div class="sc-num" id="d-clocked-in">0</div><div class="sc-lbl">Clocked In Now</div></div>
+          <div class="stat-card navy-top"><div class="sc-num" id="d-shifts-today">0</div><div class="sc-lbl">Shifts Today</div></div>
+          <div class="stat-card amber-top"><div class="sc-num" id="d-shifts-week">0</div><div class="sc-lbl">Shifts This Week</div></div>
+          <div class="stat-card purple-top" style="border-top-color:var(--purple);"><div class="sc-num" id="d-overrides">0</div><div class="sc-lbl">Manager Overrides</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;flex-wrap:wrap;">
+          <div class="fcard" style="margin:0;">
+            <div class="fcard-title">📆 Today's Shifts</div>
+            <div id="dash-today-shifts"><div style="color:var(--mid);font-size:.82rem;padding:.5rem 0;">No shifts today.</div></div>
+          </div>
+          <div class="fcard" style="margin:0;">
+            <div class="fcard-title">⏱ Recent Clock Activity</div>
+            <div id="dash-recent-logs"><div style="color:var(--mid);font-size:.82rem;padding:.5rem 0;">No activity yet.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHIFT SCHEDULER -->
+      <div id="panel-scheduler" class="apanel">
+        <div class="ahead">
+          <div><div class="atitle">Shift Scheduler</div><div class="asub">Assign and manage staff shifts</div></div>
+          <button class="abtn ab-red" onclick="openShiftModal()">+ Add Shift</button>
+        </div>
+        <!-- Day nav -->
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.1rem;">
+          <button class="abtn ab-outline ab-sm" onclick="navDate(-1)">← Prev</button>
+          <div id="sched-date-lbl" style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--navy);flex:1;text-align:center;"></div>
+          <button class="abtn ab-outline ab-sm" onclick="navDate(1)">Next →</button>
+        </div>
+        <div id="sched-shifts-list"></div>
+      </div>
+
+      <!-- TIME CLOCK LOG -->
+      <div id="panel-timeclock" class="apanel">
+        <div class="ahead">
+          <div><div class="atitle">Time Clock Log</div><div class="asub">All employee clock-in / clock-out records</div></div>
+          <button class="abtn ab-outline ab-sm" onclick="exportLogs()">⬇ Export CSV</button>
+        </div>
+        <div class="stats-row" style="grid-template-columns:repeat(3,1fr);">
+          <div class="stat-card green-top"><div class="sc-num" id="tc-in">0</div><div class="sc-lbl">Clocked In Now</div></div>
+          <div class="stat-card navy-top"><div class="sc-num" id="tc-today">0</div><div class="sc-lbl">Shifts Today</div></div>
+          <div class="stat-card amber-top"><div class="sc-num" id="tc-ovr">0</div><div class="sc-lbl">Overrides</div></div>
+        </div>
+        <div class="fcard" style="padding:0;overflow:hidden;">
+          <div class="tlog-grid tlog-hdr"><span>Employee</span><span>Category</span><span>Clock In</span><span>Clock Out</span><span>Hours</span><span>Flag</span></div>
+          <div id="timelog-body"><div style="padding:1.8rem;text-align:center;color:var(--mid);">No clock records yet.</div></div>
+        </div>
+      </div>
+
+      <!-- STAFF ROSTER -->
+      <div id="panel-roster" class="apanel">
+        <div class="ahead">
+          <div><div class="atitle">Staff Roster</div><div class="asub">Manage employees and their PINs</div></div>
+          <button class="abtn ab-red" onclick="openEmpModal()">+ Add Employee</button>
+        </div>
+        <div class="fcard" style="padding:0;overflow:hidden;margin-bottom:1.2rem;">
+          <table class="qtable">
+            <thead><tr><th>Name</th><th>Role</th><th>Rate/hr</th><th>PIN</th><th>Phone</th><th>Actions</th></tr></thead>
+            <tbody id="roster-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- JOB CATEGORIES -->
+      <div id="panel-categories" class="apanel">
+        <div class="ahead">
+          <div><div class="atitle">Job Categories</div><div class="asub">Define shift roles per job — assigned when scheduling</div></div>
+          <button class="abtn ab-red" onclick="openCatModal()">+ Add Category</button>
+        </div>
+
+        <!-- Default categories card -->
+        <div class="fcard" style="margin-bottom:1.1rem;">
+          <div class="fcard-title">⚡ Default Categories <span style="font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:400;color:var(--gray);">— available for every job</span></div>
+          <div id="default-cats-list"></div>
+          <div style="margin-top:.8rem;">
+            <button class="abtn ab-outline ab-sm" onclick="resetDefaultCats()">↺ Reset to Defaults</button>
+          </div>
+        </div>
+
+        <!-- Per-job categories -->
+        <div class="fcard">
+          <div class="fcard-title">📍 Job-Specific Categories</div>
+          <div style="display:flex;gap:.6rem;margin-bottom:.9rem;align-items:flex-end;flex-wrap:wrap;">
+            <div style="flex:1;min-width:180px;">
+              <label class="flbl">Filter by Job</label>
+              <select class="finp" id="cat-job-filter" onchange="renderCatsByJob()">
+                <option value="">— All Jobs —</option>
+              </select>
+            </div>
+          </div>
+          <div id="job-cats-list"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="panel-settings" class="apanel">
+        <div class="ahead">
+          <div><div class="atitle">Settings</div><div class="asub">Configure the active sale and clock-in windows</div></div>
+          <button class="abtn ab-red" onclick="saveSettings()">💾 Save</button>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">🏷️ Active Sale</div>
+          <div class="frow full"><div><label class="flbl">Sale Name</label><input class="finp" id="cfg-name" placeholder="e.g. Hartwell Estate — Oak Park"></div></div>
+          <div class="frow full"><div><label class="flbl">Address</label><input class="finp" id="cfg-addr" placeholder="123 Oak Street, Oak Park, IL 60301"></div></div>
+          <div class="frow">
+            <div><label class="flbl">Sale Date(s) Start</label><input class="finp" id="cfg-start" type="date"></div>
+            <div><label class="flbl">Sale Date(s) End</label><input class="finp" id="cfg-end" type="date"></div>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">📍 Location Verification (Staff Clock-In)</div>
+          <div class="tog-row" style="margin-bottom:.8rem;">
+            <label class="tswitch"><input type="checkbox" id="cfg-geo-enabled" checked onchange="toggleStaffGeoRow()"><span class="tslider"></span></label>
+            <div>
+              <div style="font-size:.84rem;font-weight:600;color:var(--navy);">Require Location to Clock In</div>
+              <div style="font-size:.73rem;color:var(--gray);">Employees must be physically at the sale location to clock in. Managers can override.</div>
+            </div>
+          </div>
+          <div id="staff-geo-settings-row">
+            <div class="frow">
+              <div>
+                <label class="flbl">Required Distance (feet)</label>
+                <input class="finp" id="cfg-geo-radius" type="number" value="300" min="50" max="2000">
+                <div style="font-size:.68rem;color:var(--gray);margin-top:.22rem;">300 ft accounts for street parking. Increase for larger properties.</div>
+              </div>
+              <div>
+                <label class="flbl">Sale Coordinates</label>
+                <input class="finp" id="cfg-geo-lat" type="number" step="any" placeholder="Latitude e.g. 42.0451">
+                <input class="finp" id="cfg-geo-lng" type="number" step="any" placeholder="Longitude e.g. -87.6877" style="margin-top:4px;">
+                <button class="abtn ab-outline ab-sm" onclick="geocodeStaffSale()" style="margin-top:.4rem;width:100%;">🔍 Auto-Detect from Address</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">💵 Payroll Defaults</div>
+          <div class="frow">
+            <div>
+              <label class="flbl">Default Pay Schedule</label>
+              <select class="finp" id="cfg-pay-schedule">
+                <option value="weekly">Weekly</option>
+                <option value="biweekly" selected>Bi-Weekly</option>
+                <option value="semimonthly">Semi-Monthly (1st &amp; 15th)</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <div>
+              <label class="flbl">Pay Period Anchor Date</label>
+              <input class="finp" id="cfg-pay-anchor" type="date">
+              <div style="font-size:.66rem;color:var(--gray);margin-top:.2rem;">The start date of your most recent pay period</div>
+            </div>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">⏰ Clock-In Window</div>
+          <div class="frow">
+            <div>
+              <label class="flbl">Early clock-in window (minutes before shift)</label>
+              <input class="finp" id="cfg-early" type="number" value="15" min="0" max="60">
+              <div style="font-size:.68rem;color:var(--gray);margin-top:.22rem;">Employee can clock in up to this many minutes <em>before</em> their shift starts</div>
+            </div>
+            <div>
+              <label class="flbl">Late cutoff (minutes after shift ends)</label>
+              <input class="finp" id="cfg-late" type="number" value="30" min="0" max="120">
+              <div style="font-size:.68rem;color:var(--gray);margin-top:.22rem;">After this window closes, clock-in is blocked and requires manager override</div>
+            </div>
+          </div>
+          <div style="background:var(--amber-pale);border-left:3px solid var(--amber);padding:.72rem 1rem;font-size:.76rem;color:var(--amber);line-height:1.55;">
+            ⚠️ Outside these windows, employees are blocked and must have a manager enter their PIN to approve.
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYROLL REPORT -->
+      <div id="panel-report-payroll" class="apanel">
+        <div class="ahead">
+          <div><div class="atitle">Payroll Report</div><div class="asub">Hours and costs per employee for a pay period</div></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button class="abtn ab-outline ab-sm" onclick="exportPayrollCSV()">⬇ Export CSV</button>
+            <button class="abtn ab-red ab-sm" onclick="printReport('payroll-report-body')">🖨 Print</button>
+          </div>
+        </div>
+
+        <!-- Pay period selector -->
+        <div class="fcard" style="margin-bottom:1.1rem;">
+          <div class="fcard-title">📅 Pay Period</div>
+          <div class="frow">
+            <div>
+              <label class="flbl">Schedule</label>
+              <select class="finp" id="pay-schedule" onchange="onPayScheduleChange()">
+                <option value="weekly">Weekly (every week)</option>
+                <option value="biweekly" selected>Bi-Weekly (every 2 weeks)</option>
+                <option value="semimonthly">Semi-Monthly (1st & 15th)</option>
+                <option value="monthly">Monthly</option>
+                <option value="custom">Custom Range</option>
+              </select>
+            </div>
+            <div>
+              <label class="flbl">Period Anchor / Start</label>
+              <input class="finp" id="pay-anchor" type="date">
+              <div style="font-size:.66rem;color:var(--gray);margin-top:.22rem;" id="pay-anchor-hint">The Monday your bi-weekly cycle starts from</div>
+            </div>
+          </div>
+          <div class="frow" id="pay-custom-row" style="display:none;">
+            <div><label class="flbl">From</label><input class="finp" id="pay-from" type="date"></div>
+            <div><label class="flbl">To</label><input class="finp" id="pay-to" type="date"></div>
+          </div>
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+            <button class="abtn ab-navy ab-sm" onclick="prevPayPeriod()">← Prev Period</button>
+            <div id="pay-period-lbl" style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--navy);flex:1;text-align:center;">—</div>
+            <button class="abtn ab-navy ab-sm" onclick="nextPayPeriod()">Next Period →</button>
+          </div>
+        </div>
+
+        <div id="payroll-report-body"></div>
+      </div>
+
+      <!-- EMPLOYEE REPORT -->
+      <div id="panel-report-employee" class="apanel">
+        <div class="ahead">
+          <div><div class="atitle">Employee Report</div><div class="asub">Hours and jobs for a specific employee over any date range</div></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button class="abtn ab-outline ab-sm" onclick="exportEmployeeCSV()">⬇ Export CSV</button>
+            <button class="abtn ab-red ab-sm" onclick="printReport('employee-report-body')">🖨 Print</button>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">🔍 Filter</div>
+          <div class="frow">
+            <div><label class="flbl">Employee</label>
+              <select class="finp" id="er-emp" onchange="renderEmployeeReport()">
+                <option value="">— All Employees —</option>
+              </select>
+            </div>
+            <div></div>
+          </div>
+          <div class="frow">
+            <div><label class="flbl">From Date</label><input class="finp" id="er-from" type="date" onchange="renderEmployeeReport()"></div>
+            <div><label class="flbl">To Date</label><input class="finp" id="er-to" type="date" onchange="renderEmployeeReport()"></div>
+          </div>
+        </div>
+        <div id="employee-report-body"></div>
+      </div>
+
+      <!-- JOB REPORT -->
+      <div id="panel-report-job" class="apanel">
+        <div class="ahead">
+          <div><div class="atitle">Job Report</div><div class="asub">Total hours and labor cost per sale / job</div></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button class="abtn ab-outline ab-sm" onclick="exportJobCSV()">⬇ Export CSV</button>
+            <button class="abtn ab-red ab-sm" onclick="printReport('job-report-body')">🖨 Print</button>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">🔍 Filter</div>
+          <div class="frow">
+            <div><label class="flbl">Job / Sale Name</label>
+              <select class="finp" id="jr-job" onchange="renderJobReport()">
+                <option value="">— All Jobs —</option>
+              </select>
+            </div>
+            <div></div>
+          </div>
+          <div class="frow">
+            <div><label class="flbl">From Date</label><input class="finp" id="jr-from" type="date" onchange="renderJobReport()"></div>
+            <div><label class="flbl">To Date</label><input class="finp" id="jr-to" type="date" onchange="renderJobReport()"></div>
+          </div>
+        </div>
+        <div id="job-report-body"></div>
+      </div>
+
+    </div><!-- /amain -->
+  </div><!-- /admin-wrap -->
+</div><!-- /admin -->
+
+<!-- ═══════════════════════════════════════
+     EMPLOYEE CLOCK VIEW
+═══════════════════════════════════════ -->
+<div id="view-employee" class="view">
+  <div class="emp-bg">
+    <div class="emp-wrap">
+      <div style="text-align:center;margin-bottom:1.8rem;">
+        <div style="font-size:2rem;margin-bottom:.4rem;">⏱</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--white);">Pro<span style="color:var(--red);">Sale</span>®</div>
+        <div style="font-size:.68rem;color:rgba(255,255,255,.38);letter-spacing:2px;text-transform:uppercase;margin-top:.22rem;">Employee Time Clock</div>
+      </div>
+
+      <!-- PIN PAD -->
+      <div id="emp-login-panel" class="pin-card">
+        <div style="font-size:.66rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);text-align:center;margin-bottom:.65rem;">Enter Your PIN</div>
+        <div id="pin-display" class="pin-display">____</div>
+        <div class="pin-grid">
+          <button class="pin-btn" onclick="pinPress('1')">1</button>
+          <button class="pin-btn" onclick="pinPress('2')">2</button>
+          <button class="pin-btn" onclick="pinPress('3')">3</button>
+          <button class="pin-btn" onclick="pinPress('4')">4</button>
+          <button class="pin-btn" onclick="pinPress('5')">5</button>
+          <button class="pin-btn" onclick="pinPress('6')">6</button>
+          <button class="pin-btn" onclick="pinPress('7')">7</button>
+          <button class="pin-btn" onclick="pinPress('8')">8</button>
+          <button class="pin-btn" onclick="pinPress('9')">9</button>
+          <button class="pin-btn pin-clear" onclick="pinPress('clear')">CLR</button>
+          <button class="pin-btn" onclick="pinPress('0')">0</button>
+          <button class="pin-btn pin-del" onclick="pinPress('del')">⌫</button>
+        </div>
+        <button class="pin-submit" onclick="pinSubmit()">→ Clock In / Out</button>
+        <div id="pin-error" style="color:var(--red);font-size:.74rem;text-align:center;margin-top:.5rem;min-height:1rem;"></div>
+      </div>
+
+      <!-- GEO VERIFICATION PANEL -->
+      <div id="emp-geo-panel" style="display:none;" class="pin-card">
+        <div style="text-align:center;margin-bottom:1rem;">
+          <div style="font-size:2rem;margin-bottom:.4rem;">📍</div>
+          <div style="font-size:1rem;font-weight:700;color:var(--white);" id="geo-emp-name">Verifying Location…</div>
+          <div style="font-size:.74rem;color:rgba(255,255,255,.42);margin-top:.18rem;" id="geo-shift-label">—</div>
+        </div>
+        <!-- Checking spinner -->
+        <div id="geo-checking-state" style="text-align:center;padding:.9rem;">
+          <div style="display:inline-flex;align-items:center;gap:.6rem;font-size:.82rem;color:rgba(255,255,255,.55);">
+            <div class="spinner" style="border-color:rgba(255,255,255,.2);border-top-color:var(--white);"></div>
+            Checking your location…
+          </div>
+        </div>
+        <!-- Verified -->
+        <div id="geo-ok-state" style="display:none;background:rgba(26,122,58,.2);border:1px solid var(--green);padding:.8rem;text-align:center;margin-bottom:.7rem;font-size:.82rem;color:var(--green);font-weight:600;">
+          ✅ Location verified — you're at the sale!
+        </div>
+        <!-- Failed -->
+        <div id="geo-fail-state" style="display:none;background:rgba(192,57,43,.15);border:1px solid var(--red);padding:.9rem;text-align:center;margin-bottom:.7rem;">
+          <div style="font-size:1.5rem;margin-bottom:.3rem;">🚫</div>
+          <div style="font-size:.85rem;font-weight:700;color:var(--red);margin-bottom:.2rem;">Wrong Location</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.55);" id="geo-dist-msg">—</div>
+        </div>
+        <!-- Proceed btn (shown on success) -->
+        <button id="geo-proceed-btn" class="pin-submit" onclick="geoVerified()" style="display:none;background:var(--green);">✅ Continue to Clock In</button>
+        <!-- Retry -->
+        <button id="geo-retry-btn" class="pin-submit" onclick="startGeoCheck()" style="display:none;background:var(--amber);margin-top:.4rem;">🔄 Try Again</button>
+        <!-- Manager override for geo -->
+        <div id="geo-override-section" style="display:none;margin-top:.9rem;border-top:1px solid rgba(255,255,255,.1);padding-top:.9rem;">
+          <div style="font-size:.64rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:.3rem;">Manager Override — Location</div>
+          <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-bottom:.6rem;">A manager can approve clock-in from this location.</div>
+          <input class="finp" id="geo-mgr-pin" type="password" placeholder="Manager PIN" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--white);margin-bottom:.42rem;width:100%;">
+          <button class="pin-submit" onclick="doGeoOverride()" style="background:var(--amber);">✓ Approve Location Override</button>
+          <div id="geo-mgr-error" style="color:var(--red);font-size:.72rem;text-align:center;margin-top:.4rem;min-height:1rem;"></div>
+        </div>
+        <button class="pin-submit" onclick="empLogout()" style="background:rgba(255,255,255,.1);margin-top:.4rem;font-size:.75rem;">← Back</button>
+      </div>
+
+      <!-- CLOCK ACTION PANEL -->
+      <div id="emp-clock-panel" style="display:none;" class="pin-card">
+        <div style="text-align:center;margin-bottom:1.1rem;">
+          <div style="font-size:1.15rem;font-weight:700;color:var(--white);" id="emp-greeting">Welcome!</div>
+          <div style="font-size:.74rem;color:rgba(255,255,255,.42);margin-top:.18rem;" id="emp-shift-info">—</div>
+        </div>
+        <div style="background:rgba(0,0,0,.2);padding:.88rem;text-align:center;margin-bottom:.88rem;">
+          <div style="font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:.22rem;">Current Status</div>
+          <div id="emp-status-txt" style="font-size:.95rem;font-weight:700;color:var(--white);">—</div>
+        </div>
+        <div id="emp-warn" style="display:none;background:rgba(212,135,10,.14);border:1px solid var(--amber);padding:.75rem;margin-bottom:.88rem;font-size:.75rem;color:var(--amber);line-height:1.55;"></div>
+        <button id="emp-action-btn" class="pin-submit" onclick="doClock()" style="display:none;">Clock In</button>
+        <button class="pin-submit" onclick="empLogout()" style="background:rgba(255,255,255,.1);margin-top:.4rem;font-size:.75rem;">← Back</button>
+
+        <!-- Manager override -->
+        <div id="mgr-override-section" style="display:none;margin-top:.9rem;border-top:1px solid rgba(255,255,255,.1);padding-top:.9rem;">
+          <div style="font-size:.64rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:.45rem;">Manager Override Required</div>
+          <input class="finp" id="mgr-pin" type="password" placeholder="Manager PIN" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--white);margin-bottom:.42rem;width:100%;">
+          <button class="pin-submit" onclick="doOverride()" style="background:var(--amber);">✓ Approve Override</button>
+          <div id="mgr-error" style="color:var(--red);font-size:.72rem;text-align:center;margin-top:.4rem;min-height:1rem;"></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:1rem;">
+        <button onclick="showView('admin')" style="background:none;border:none;color:rgba(255,255,255,.25);font-size:.66rem;cursor:pointer;font-family:'DM Sans',sans-serif;">Admin →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MODALS
+═══════════════════════════════════════ -->
+<div id="modal-shift" class="modal-bg">
+  <div class="modal">
+    <div class="modal-title">Add Shift</div>
+    <div class="frow full" style="margin-bottom:.75rem;"><div><label class="flbl">Employee</label><select class="finp" id="m-emp"></select></div></div>
+    <div class="frow" style="margin-bottom:.75rem;">
+      <div><label class="flbl">Date</label><input class="finp" id="m-date" type="date"></div>
+      <div><label class="flbl">Sale / Location</label><input class="finp" id="m-sale" placeholder="e.g. Hartwell Estate" oninput="refreshShiftCats()"></div>
+    </div>
+    <div class="frow" style="margin-bottom:.75rem;">
+      <div>
+        <label class="flbl">Job Category / Role</label>
+        <select class="finp" id="m-category">
+          <option value="">— Select a category —</option>
+        </select>
+      </div>
+      <div></div>
+    </div>
+    <div class="frow" style="margin-bottom:1.1rem;">
+      <div><label class="flbl">Start Time</label><input class="finp" id="m-start" type="time" value="08:00"></div>
+      <div><label class="flbl">End Time</label><input class="finp" id="m-end" type="time" value="14:00"></div>
+    </div>
+    <div style="display:flex;gap:.55rem;">
+      <button class="abtn ab-red" onclick="saveShift()" style="flex:1;">Save Shift</button>
+      <button class="abtn ab-outline" onclick="closeModal('modal-shift')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-emp" class="modal-bg">
+  <div class="modal">
+    <div class="modal-title" id="emp-modal-title">Add Employee</div>
+    <div class="frow full" style="margin-bottom:.75rem;"><div><label class="flbl">Full Name</label><input class="finp" id="me-name" placeholder="Jane Smith"></div></div>
+    <div class="frow" style="margin-bottom:.75rem;">
+      <div><label class="flbl">Role</label><select class="finp" id="me-role"><option value="employee">Employee</option><option value="manager">Manager</option></select></div>
+      <div><label class="flbl">PIN (4–6 digits)</label><input class="finp" id="me-pin" type="password" placeholder="••••" maxlength="6"></div>
+    </div>
+    <div class="frow" style="margin-bottom:.75rem;">
+      <div><label class="flbl">Phone (for shift notifications)</label><input class="finp" id="me-phone" type="tel" placeholder="(555) 555-5555"></div>
+      <div><label class="flbl">Hourly Rate ($)</label><input class="finp" id="me-rate" type="number" step="0.25" min="0" placeholder="e.g. 18.00"></div>
+    </div>
+    <div style="display:flex;gap:.55rem;">
+      <button class="abtn ab-red" onclick="saveEmployee()" style="flex:1;">Save</button>
+      <button class="abtn ab-outline" onclick="closeModal('modal-emp')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Category modal -->
+<div id="modal-cat" class="modal-bg">
+  <div class="modal">
+    <div class="modal-title" id="cat-modal-title">Add Category</div>
+    <div class="frow full" style="margin-bottom:.75rem;">
+      <div>
+        <label class="flbl">Category Name *</label>
+        <input class="finp" id="mc-name" placeholder="e.g. Cashier, Setup, Photography…">
+      </div>
+    </div>
+    <div class="frow" style="margin-bottom:.75rem;">
+      <div>
+        <label class="flbl">Color</label>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:.3rem;" id="mc-color-picker">
+          <button class="cat-color-btn on" data-color="#1B2A4A" style="background:#1B2A4A;" onclick="selectCatColor(this,'#1B2A4A')"></button>
+          <button class="cat-color-btn" data-color="#C0392B" style="background:#C0392B;" onclick="selectCatColor(this,'#C0392B')"></button>
+          <button class="cat-color-btn" data-color="#1a7a3a" style="background:#1a7a3a;" onclick="selectCatColor(this,'#1a7a3a')"></button>
+          <button class="cat-color-btn" data-color="#d4870a" style="background:#d4870a;" onclick="selectCatColor(this,'#d4870a')"></button>
+          <button class="cat-color-btn" data-color="#6B3FA0" style="background:#6B3FA0;" onclick="selectCatColor(this,'#6B3FA0')"></button>
+          <button class="cat-color-btn" data-color="#0077b6" style="background:#0077b6;" onclick="selectCatColor(this,'#0077b6')"></button>
+          <button class="cat-color-btn" data-color="#e63946" style="background:#e63946;" onclick="selectCatColor(this,'#e63946')"></button>
+          <button class="cat-color-btn" data-color="#457b9d" style="background:#457b9d;" onclick="selectCatColor(this,'#457b9d')"></button>
+          <button class="cat-color-btn" data-color="#2d6a4f" style="background:#2d6a4f;" onclick="selectCatColor(this,'#2d6a4f')"></button>
+          <button class="cat-color-btn" data-color="#6d4c41" style="background:#6d4c41;" onclick="selectCatColor(this,'#6d4c41')"></button>
+        </div>
+      </div>
+      <div>
+        <label class="flbl">Scope</label>
+        <select class="finp" id="mc-scope" onchange="toggleJobScope()">
+          <option value="default">All Jobs (Default)</option>
+          <option value="job">Specific Job Only</option>
+        </select>
+        <div id="mc-job-wrap" style="display:none;margin-top:.4rem;">
+          <select class="finp" id="mc-job">
+            <option value="">— Select job —</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="frow full" style="margin-bottom:1.1rem;">
+      <div>
+        <label class="flbl">Notes / Description (optional)</label>
+        <input class="finp" id="mc-notes" placeholder="e.g. Responsible for checkout and payment processing">
+      </div>
+    </div>
+    <div style="display:flex;gap:.55rem;">
+      <button class="abtn ab-red" onclick="saveCat()" style="flex:1;">Save Category</button>
+      <button class="abtn ab-outline" onclick="closeModal('modal-cat')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let cfg = {
+  saleName: "Cait's® Estates — Evanston Victorian Sale",
+  saleAddr: "1234 Maple Avenue, Evanston, IL 60201",
+  saleStart: new Date().toISOString().split('T')[0],
+  saleEnd: new Date(Date.now()+86400000*2).toISOString().split('T')[0],
+  earlyWindow: 15,
+  lateWindow: 30,
+  geoEnabled: true,
+  geoLat: 42.0451,
+  geoLng: -87.6877,
+  geoRadius: 300,
+};
+
+let staff = {
+  employees: [
+    {id:1, name:'Lisa Moreno',    pin:'1234', role:'employee', phone:'(708) 555-0101', rate:18.00},
+    {id:2, name:'Diana Okafor',   pin:'2345', role:'employee', phone:'(312) 555-0202', rate:17.50},
+    {id:3, name:'Priya Nair',     pin:'3456', role:'employee', phone:'(630) 555-0303', rate:16.00},
+    {id:4, name:'Marcus Webb',    pin:'4567', role:'employee', phone:'(773) 555-0404', rate:16.50},
+    {id:5, name:'Tom Bellamy',    pin:'9999', role:'manager',  phone:'(847) 555-0100', rate:24.00},
+  ],
+  shifts: [],
+  timeLogs: [],
+  nextEmpId: 6,
+  nextShiftId: 1,
+  nextLogId: 1,
+  editEmpId: null,
+  schedDate: new Date().toISOString().split('T')[0],
+};
+
+// ── DEMO DATA: 2-week pay period with realistic hours ──
+(function(){
+  // Build dates for past 14 days
+  function daysAgo(n) {
+    const d = new Date(); d.setDate(d.getDate()-n);
+    return d.toISOString().split('T')[0];
+  }
+  function mkLog(empId, sale, dateStr, inH, inM, outH, outM, ovr) {
+    const base = dateStr + 'T';
+    const ci = new Date(base + String(inH).padStart(2,'0') + ':' + String(inM).padStart(2,'0') + ':00').toISOString();
+    const co = new Date(base + String(outH).padStart(2,'0') + ':' + String(outM).padStart(2,'0') + ':00').toISOString();
+    return {id:staff.nextLogId++, empId, shiftId:null, date:dateStr, sale, clockIn:ci, clockOut:co, override:!!ovr};
+  }
+
+  const jobs = ['Hartwell Estate','Pemberton Sale','Kellerman Victorian','Ashford Collection'];
+
+  staff.timeLogs = [
+    // Lisa (id:1) — 72h total this period
+    mkLog(1,jobs[0],daysAgo(13),8,0,15,30), // 7.5h
+    mkLog(1,jobs[0],daysAgo(12),8,0,16,0),  // 8h
+    mkLog(1,jobs[1],daysAgo(11),7,30,16,30),// 9h
+    mkLog(1,jobs[1],daysAgo(10),8,0,16,0),  // 8h
+    mkLog(1,jobs[2],daysAgo(9), 8,0,17,0),  // 9h
+    mkLog(1,jobs[2],daysAgo(8), 8,0,15,30), // 7.5h
+    mkLog(1,jobs[0],daysAgo(6), 8,0,16,0),  // 8h
+    mkLog(1,jobs[3],daysAgo(5), 8,0,16,0),  // 8h
+    mkLog(1,jobs[3],daysAgo(4), 7,30,15,0), // 7.5h
+    mkLog(1,jobs[3],daysAgo(3), 8,0,16,0),  // 8h
+    // Diana (id:2) — 54h total this period
+    mkLog(2,jobs[0],daysAgo(13),9,0,15,0),  // 6h
+    mkLog(2,jobs[0],daysAgo(12),9,0,16,0),  // 7h
+    mkLog(2,jobs[1],daysAgo(11),9,0,15,30), // 6.5h
+    mkLog(2,jobs[2],daysAgo(9), 9,0,16,0),  // 7h
+    mkLog(2,jobs[2],daysAgo(8), 9,0,15,0),  // 6h
+    mkLog(2,jobs[3],daysAgo(6), 8,30,15,30),// 7h
+    mkLog(2,jobs[3],daysAgo(5), 9,0,16,0),  // 7h
+    mkLog(2,jobs[3],daysAgo(4), 9,0,15,30), // 6.5h
+    // Priya (id:3) — 40h
+    mkLog(3,jobs[0],daysAgo(12),10,0,16,0), // 6h
+    mkLog(3,jobs[1],daysAgo(11),10,0,16,0), // 6h
+    mkLog(3,jobs[1],daysAgo(10),10,0,16,0), // 6h
+    mkLog(3,jobs[2],daysAgo(9), 10,0,16,0), // 6h
+    mkLog(3,jobs[3],daysAgo(6), 10,0,16,0), // 6h
+    mkLog(3,jobs[3],daysAgo(5), 10,0,16,0), // 6h
+    mkLog(3,jobs[0],daysAgo(3), 10,0,14,0), // 4h
+    // Marcus (id:4) — 36h
+    mkLog(4,jobs[1],daysAgo(13),8,0,14,0),  // 6h
+    mkLog(4,jobs[1],daysAgo(12),8,0,14,0),  // 6h
+    mkLog(4,jobs[2],daysAgo(10),8,0,14,0),  // 6h
+    mkLog(4,jobs[3],daysAgo(8), 8,0,14,0),  // 6h
+    mkLog(4,jobs[3],daysAgo(5), 8,0,14,0),  // 6h
+    mkLog(4,jobs[0],daysAgo(4), 8,0,14,0),  // 6h
+    // Tom/Manager (id:5) — 20h
+    mkLog(5,jobs[0],daysAgo(13),7,30,12,30),// 5h
+    mkLog(5,jobs[1],daysAgo(11),7,30,12,30),// 5h
+    mkLog(5,jobs[2],daysAgo(9), 7,30,12,30),// 5h
+    mkLog(5,jobs[3],daysAgo(6), 7,30,12,30),// 5h
+  ];
+
+  const d  = new Date().toISOString().split('T')[0];
+  const d2 = new Date(Date.now()+86400000).toISOString().split('T')[0];
+  staff.shifts = [
+    {id:staff.nextShiftId++, empId:1, date:d,  start:'08:00', end:'16:00', sale:jobs[0], catId:'Cashier'},
+    {id:staff.nextShiftId++, empId:2, date:d,  start:'09:00', end:'15:30', sale:jobs[0], catId:'Sales Floor'},
+    {id:staff.nextShiftId++, empId:3, date:d,  start:'10:00', end:'16:00', sale:jobs[0], catId:'Photography'},
+    {id:staff.nextShiftId++, empId:4, date:d,  start:'08:00', end:'14:00', sale:jobs[0], catId:'Setup'},
+    {id:staff.nextShiftId++, empId:1, date:d2, start:'08:00', end:'16:00', sale:jobs[3], catId:'Cashier'},
+    {id:staff.nextShiftId++, empId:2, date:d2, start:'09:00', end:'15:00', sale:jobs[3]},
+  ];
+
+  // Payroll defaults — anchor to 14 days ago (start of current pay period)
+  cfg.paySchedule = 'biweekly';
+  cfg.payAnchor = daysAgo(13);
+})();
+
+let empPin = '';
+let empSession = null;
+
+// ══════════════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════════════
+function toast(msg) {
+  const e = document.getElementById('toast');
+  e.textContent = msg; e.classList.add('show');
+  setTimeout(() => e.classList.remove('show'), 3200);
+}
+function fmtTime(t) {
+  if (!t) return '—';
+  const [h,m] = t.split(':').map(Number);
+  return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`;
+}
+function fmtDateLong(d) {
+  return new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+}
+function fmtTS(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+function calcHours(i, o) {
+  if (!i || !o) return '—';
+  return ((new Date(o)-new Date(i))/3600000).toFixed(2)+'h';
+}
+function toMin(t) {
+  const [h,m] = t.split(':').map(Number); return h*60+m;
+}
+function timeNowHM() {
+  const n = new Date();
+  return `${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
+}
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ══════════════════════════════════════════════
+// VIEW / PANEL SWITCHING
+// ══════════════════════════════════════════════
+function showView(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.tvbtn').forEach(b => b.classList.remove('on'));
+  const idx = {admin:0, employee:1}[v];
+  if (idx !== undefined) document.querySelectorAll('.tvbtn')[idx]?.classList.add('on');
+  if (v === 'admin') renderDashboard();
+  if (v === 'employee') empLogout();
+}
+
+function showPanel(p, el) {
+  document.querySelectorAll('.apanel').forEach(x => x.classList.remove('on'));
+  document.getElementById('panel-'+p)?.classList.add('on');
+  document.querySelectorAll('.snav').forEach(x => x.classList.remove('on'));
+  el?.classList.add('on');
+  if (p === 'dashboard')       renderDashboard();
+  if (p === 'scheduler')       renderScheduler();
+  if (p === 'timeclock')       renderTimeClock();
+  if (p === 'roster')          renderRoster();
+  if (p === 'settings')        loadSettings();
+  if (p === 'categories')      renderCatPanel();
+  if (p === 'report-payroll')  initPayrollReport();
+  if (p === 'report-employee') initEmployeeReport();
+  if (p === 'report-job')      initJobReport();
+  if (p === 'categories')      initCatPanel();
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════
+function renderDashboard() {
+  const today = new Date().toISOString().split('T')[0];
+  const weekStart = new Date(); weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+  const weekEnd   = new Date(weekStart); weekEnd.setDate(weekEnd.getDate()+6);
+  const wsStr = weekStart.toISOString().split('T')[0];
+  const weStr = weekEnd.toISOString().split('T')[0];
+
+  document.getElementById('dash-sale-name').textContent = cfg.saleName || 'No sale configured';
+  document.getElementById('d-clocked-in').textContent   = staff.timeLogs.filter(l=>!l.clockOut).length;
+  document.getElementById('d-shifts-today').textContent = staff.shifts.filter(s=>s.date===today).length;
+  document.getElementById('d-shifts-week').textContent  = staff.shifts.filter(s=>s.date>=wsStr&&s.date<=weStr).length;
+  document.getElementById('d-overrides').textContent    = staff.timeLogs.filter(l=>l.override).length;
+
+  // Today's shifts mini list
+  const dayShifts = staff.shifts.filter(s=>s.date===today);
+  const dsEl = document.getElementById('dash-today-shifts');
+  if (!dayShifts.length) {
+    dsEl.innerHTML = '<div style="color:var(--mid);font-size:.8rem;padding:.4rem 0;">No shifts scheduled today.</div>';
+  } else {
+    dsEl.innerHTML = dayShifts.map(s => {
+      const emp = staff.employees.find(e=>e.id===s.empId);
+      const active = staff.timeLogs.find(l=>l.shiftId===s.id&&!l.clockOut);
+      const done   = staff.timeLogs.find(l=>l.shiftId===s.id&&l.clockOut);
+      const dot    = active ? '#1a7a3a' : done ? '#C8C0B4' : '#d4870a';
+      return `<div style="display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--light);font-size:.8rem;">
+        <div style="width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0;"></div>
+        <strong style="color:var(--navy);">${emp?emp.name:'?'}</strong>
+        <span style="color:var(--mid);">${fmtTime(s.start)}–${fmtTime(s.end)}</span>
+        <span style="margin-left:auto;color:var(--gray);font-size:.72rem;">${s.sale||''}</span>
+      </div>`;
+    }).join('');
+  }
+
+  // Recent logs
+  const recentEl = document.getElementById('dash-recent-logs');
+  const recent = [...staff.timeLogs].reverse().slice(0,5);
+  if (!recent.length) {
+    recentEl.innerHTML = '<div style="color:var(--mid);font-size:.8rem;padding:.4rem 0;">No activity yet.</div>';
+  } else {
+    recentEl.innerHTML = recent.map(l => {
+      const emp = staff.employees.find(e=>e.id===l.empId);
+      return `<div style="display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--light);font-size:.8rem;">
+        <strong style="color:var(--navy);">${emp?emp.name:'?'}</strong>
+        <span style="color:var(--mid);">${l.clockOut?'clocked out':'clocked in'}</span>
+        <span style="margin-left:auto;color:var(--gray);font-size:.72rem;">${fmtTS(l.clockOut||l.clockIn)}</span>
+        ${l.override?'<span style="font-size:.58rem;font-weight:700;padding:.1rem .35rem;background:var(--red-pale);color:var(--red);">OVERRIDE</span>':''}
+      </div>`;
+    }).join('');
+  }
+}
+
+// ══════════════════════════════════════════════
+// SHIFT SCHEDULER
+// ══════════════════════════════════════════════
+function navDate(dir) {
+  const d = new Date(staff.schedDate+'T12:00:00');
+  d.setDate(d.getDate()+dir);
+  staff.schedDate = d.toISOString().split('T')[0];
+  renderScheduler();
+}
+
+// ── Category badge helper ──
+function catBadgeHtml(catName) {
+  if (!catName) return '';
+  const cats = [...BUILT_IN_DEFAULTS, ...cfg.categories, ...Object.values(cfg.jobCategories||{}).flat()];
+  const cat  = cats.find(c=>c.name===catName);
+  const color = cat?.color || '#787068';
+  return `<span class="cat-badge" style="background:${color};">${catName}</span>`;
+}
+
+function renderScheduler() {
+  document.getElementById('sched-date-lbl').textContent = fmtDateLong(staff.schedDate);
+  const dayShifts = staff.shifts.filter(s => s.date === staff.schedDate);
+  const el = document.getElementById('sched-shifts-list');
+  if (!dayShifts.length) {
+    el.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--mid);background:var(--white);border:1px solid var(--light);">No shifts scheduled. Click <strong>+ Add Shift</strong> to create one.</div>';
+    return;
+  }
+  el.innerHTML = dayShifts.map(s => {
+    const emp = staff.employees.find(e => e.id===s.empId);
+    if (!emp) return '';
+    const active = staff.timeLogs.find(l=>l.shiftId===s.id&&!l.clockOut);
+    const done   = staff.timeLogs.find(l=>l.shiftId===s.id&&l.clockOut);
+    const dotCls = active ? 'sdot-in' : done ? 'sdot-done' : 'sdot-sched';
+    const statusLabel = active ? '● Clocked In' : done ? '✓ Done' : '○ Scheduled';
+    const statusColor = active ? 'var(--green)' : done ? 'var(--mid)' : 'var(--amber)';
+    return `<div class="shift-card">
+      <div class="sdot ${dotCls}"></div>
+      <div class="shift-name">${emp.name}<span class="shift-role">${emp.role}</span></div>
+      <div class="shift-time">${fmtTime(s.start)} – ${fmtTime(s.end)}</div>
+      <div class="shift-loc">📍 ${s.sale||'—'}</div>
+      ${s.catId ? catBadgeHtml(s.catId) : ''}
+      <div class="shift-status" style="color:${statusColor};">${statusLabel}</div>
+      <button class="abtn ab-outline ab-sm" onclick="deleteShift(${s.id})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function openShiftModal() {
+  document.getElementById('m-emp').innerHTML = staff.employees.map(e=>
+    `<option value="${e.id}">${e.name} (${e.role})</option>`).join('');
+  document.getElementById('m-date').value = staff.schedDate;
+  document.getElementById('m-sale').value = cfg.saleName || '';
+  refreshShiftCats();
+  openModal('modal-shift');
+}
+
+function saveShift() {
+  const empId    = parseInt(document.getElementById('m-emp').value);
+  const date     = document.getElementById('m-date').value;
+  const start    = document.getElementById('m-start').value;
+  const end      = document.getElementById('m-end').value;
+  const sale     = document.getElementById('m-sale').value.trim();
+  const catId    = document.getElementById('m-category').value;
+  if (!date||!start||!end) { toast('⚠️ Please fill in all fields.'); return; }
+  staff.shifts.push({id:staff.nextShiftId++, empId, date, start, end, sale, catId});
+  closeModal('modal-shift');
+  renderScheduler();
+  const emp = staff.employees.find(e=>e.id===empId);
+  if (emp) toast(`✅ Shift saved for ${emp.name.split(' ')[0]}!`);
+}
+
+function deleteShift(id) {
+  if (!confirm('Remove this shift?')) return;
+  staff.shifts = staff.shifts.filter(s=>s.id!==id);
+  renderScheduler();
+  toast('Shift removed.');
+}
+
+// ══════════════════════════════════════════════
+// TIME CLOCK LOG
+// ══════════════════════════════════════════════
+function renderTimeClock() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('tc-in').textContent    = staff.timeLogs.filter(l=>!l.clockOut).length;
+  document.getElementById('tc-today').textContent = staff.timeLogs.filter(l=>l.date===today).length;
+  document.getElementById('tc-ovr').textContent   = staff.timeLogs.filter(l=>l.override).length;
+
+  const body = document.getElementById('timelog-body');
+  if (!staff.timeLogs.length) {
+    body.innerHTML = '<div style="padding:1.8rem;text-align:center;color:var(--mid);">No clock records yet.</div>';
+    return;
+  }
+  body.innerHTML = [...staff.timeLogs].reverse().map(l => {
+    const emp = staff.employees.find(e=>e.id===l.empId);
+    const flags = [];
+    if (l.override)    flags.push('<span class="badge b-ovr">Time Override</span>');
+    if (l.geoOverride) flags.push('<span class="badge" style="background:var(--amber-pale);color:var(--amber);">Geo Override</span>');
+    else if (l.geoDist) flags.push(`<span class="badge" style="background:var(--green-pale);color:var(--green);">📍 ${l.geoDist}ft</span>`);
+    return `<div class="tlog-grid">
+      <span style="font-weight:600;color:var(--navy);">${emp?emp.name:'Unknown'}</span>
+      <span>${l.shiftId ? (()=>{ const sh=staff.shifts.find(s=>s.id===l.shiftId); return sh?.catId ? catBadgeHtml(sh.catId) : '<span style="color:var(--mid);">—</span>'; })() : '<span style="color:var(--mid);">—</span>'}</span>
+      <span>${fmtTS(l.clockIn)}</span>
+      <span>${l.clockOut ? fmtTS(l.clockOut) : '<span style="color:var(--green);font-weight:700;">Active</span>'}</span>
+      <span>${calcHours(l.clockIn,l.clockOut)}</span>
+      <span>${flags.join(' ')||'—'}</span>
+    </div>`;
+  }).join('');
+}
+
+function exportLogs() {
+  if (!staff.timeLogs.length) { toast('No logs to export.'); return; }
+  const rows = [['Employee','Date','Clock In','Clock Out','Hours','Time Override','Geo Override','Distance (ft)']];
+  staff.timeLogs.forEach(l => {
+    const emp = staff.employees.find(e=>e.id===l.empId);
+    rows.push([emp?emp.name:'', l.date,
+      l.clockIn  ? new Date(l.clockIn).toLocaleString()  : '',
+      l.clockOut ? new Date(l.clockOut).toLocaleString() : '',
+      calcHours(l.clockIn,l.clockOut),
+      l.override    ? 'Yes' : 'No',
+      l.geoOverride ? 'Yes' : 'No',
+      l.geoDist     ? l.geoDist : '']);
+  });
+  const csv = rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download = 'prosale-staff-timelogs.csv'; a.click();
+  toast('⬇ Exported!');
+}
+
+// ══════════════════════════════════════════════
+// STAFF ROSTER
+// ══════════════════════════════════════════════
+function renderRoster() {
+  document.getElementById('roster-body').innerHTML = staff.employees.map(e => `
+    <tr>
+      <td><strong>${e.name}</strong></td>
+      <td><span class="badge ${e.role==='manager'?'b-manager':'b-employee'}">${e.role}</span></td>
+      <td style="color:var(--green);font-weight:700;">${e.rate?'$'+Number(e.rate).toFixed(2):'—'}</td>
+      <td style="font-family:monospace;letter-spacing:2px;">${'•'.repeat(e.pin.length)}</td>
+      <td>${e.phone||'—'}</td>
+      <td><div class="act">
+        <button class="abtn ab-outline ab-sm" onclick="editEmp(${e.id})">✏️ Edit</button>
+        <button class="abtn ab-sm" style="background:var(--red-pale);color:var(--red);" onclick="deleteEmp(${e.id})">✕</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function openEmpModal() {
+  staff.editEmpId = null;
+  document.getElementById('emp-modal-title').textContent = 'Add Employee';
+  ['me-name','me-pin','me-phone','me-rate'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('me-role').value = 'employee';
+  openModal('modal-emp');
+}
+
+function editEmp(id) {
+  const e = staff.employees.find(x=>x.id===id); if (!e) return;
+  staff.editEmpId = id;
+  document.getElementById('emp-modal-title').textContent = 'Edit Employee';
+  document.getElementById('me-name').value  = e.name;
+  document.getElementById('me-role').value  = e.role;
+  document.getElementById('me-pin').value   = e.pin;
+  document.getElementById('me-phone').value = e.phone||'';
+  document.getElementById('me-rate').value  = e.rate||'';
+  openModal('modal-emp');
+}
+
+function saveEmployee() {
+  const name  = document.getElementById('me-name').value.trim();
+  const role  = document.getElementById('me-role').value;
+  const pin   = document.getElementById('me-pin').value.trim();
+  const phone = document.getElementById('me-phone').value.trim();
+  const rate  = parseFloat(document.getElementById('me-rate').value)||0;
+  if (!name || pin.length < 4) { toast('⚠️ Name and 4+ digit PIN required.'); return; }
+  if (staff.editEmpId) {
+    const e = staff.employees.find(x=>x.id===staff.editEmpId);
+    Object.assign(e, {name, role, pin, phone, rate});
+    toast('✅ Employee updated.');
+  } else {
+    staff.employees.push({id:staff.nextEmpId++, name, role, pin, phone, rate});
+    toast('✅ Employee added.');
+  }
+  closeModal('modal-emp'); renderRoster();
+}
+
+function deleteEmp(id) {
+  if (!confirm('Remove this employee?')) return;
+  staff.employees = staff.employees.filter(e=>e.id!==id);
+  renderRoster(); toast('Employee removed.');
+}
+
+// ══════════════════════════════════════════════
+// SETTINGS
+// ══════════════════════════════════════════════
+function loadSettings() {
+  document.getElementById('cfg-name').value  = cfg.saleName  || '';
+  document.getElementById('cfg-addr').value  = cfg.saleAddr  || '';
+  document.getElementById('cfg-start').value = cfg.saleStart || '';
+  document.getElementById('cfg-end').value   = cfg.saleEnd   || '';
+  document.getElementById('cfg-early').value = cfg.earlyWindow;
+  document.getElementById('cfg-late').value  = cfg.lateWindow;
+  document.getElementById('cfg-pay-schedule').value = cfg.paySchedule || 'biweekly';
+  document.getElementById('cfg-pay-anchor').value   = cfg.payAnchor   || '';
+  document.getElementById('cfg-geo-enabled').checked = cfg.geoEnabled !== false;
+  document.getElementById('cfg-geo-lat').value    = cfg.geoLat    || '';
+  document.getElementById('cfg-geo-lng').value    = cfg.geoLng    || '';
+  document.getElementById('cfg-geo-radius').value = cfg.geoRadius || 300;
+  toggleStaffGeoRow();
+}
+
+function saveSettings() {
+  cfg.saleName    = document.getElementById('cfg-name').value.trim();
+  cfg.saleAddr    = document.getElementById('cfg-addr').value.trim();
+  cfg.saleStart   = document.getElementById('cfg-start').value;
+  cfg.saleEnd     = document.getElementById('cfg-end').value;
+  cfg.earlyWindow = parseInt(document.getElementById('cfg-early').value)||15;
+  cfg.lateWindow  = parseInt(document.getElementById('cfg-late').value)||30;
+  cfg.paySchedule = document.getElementById('cfg-pay-schedule').value;
+  cfg.payAnchor   = document.getElementById('cfg-pay-anchor').value;
+  cfg.geoEnabled  = document.getElementById('cfg-geo-enabled').checked;
+  cfg.geoLat      = parseFloat(document.getElementById('cfg-geo-lat').value)  || null;
+  cfg.geoLng      = parseFloat(document.getElementById('cfg-geo-lng').value)  || null;
+  cfg.geoRadius   = parseInt(document.getElementById('cfg-geo-radius').value) || 300;
+  toast('✅ Settings saved!');
+  renderDashboard();
+}
+
+function toggleStaffGeoRow() {
+  const show = document.getElementById('cfg-geo-enabled').checked;
+  document.getElementById('staff-geo-settings-row').style.display = show ? 'block' : 'none';
+}
+
+function geocodeStaffSale() {
+  const addr = document.getElementById('cfg-addr').value.trim();
+  if (!addr) { toast('⚠️ Enter an address first.'); return; }
+  toast('🔍 Looking up coordinates…');
+  fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(addr)}&limit=1`, {headers:{'Accept-Language':'en'}})
+    .then(r=>r.json()).then(data => {
+      if (!data.length) { toast('⚠️ Address not found. Enter coordinates manually.'); return; }
+      document.getElementById('cfg-geo-lat').value = parseFloat(data[0].lat).toFixed(6);
+      document.getElementById('cfg-geo-lng').value = parseFloat(data[0].lon).toFixed(6);
+      toast('✅ Coordinates found! Save Settings to apply.');
+    }).catch(() => toast('⚠️ Geocode failed. Enter manually.'));
+}
+
+// ══════════════════════════════════════════════
+// EMPLOYEE PIN & CLOCK IN/OUT
+// ══════════════════════════════════════════════
+function pinPress(k) {
+  if (k==='clear') empPin='';
+  else if (k==='del') empPin=empPin.slice(0,-1);
+  else if (empPin.length<6) empPin+=k;
+  document.getElementById('pin-display').textContent = empPin.length ? '●'.repeat(empPin.length) : '____';
+}
+
+function pinSubmit() {
+  const emp = staff.employees.find(e=>e.pin===empPin);
+  if (!emp) {
+    document.getElementById('pin-error').textContent = '✕ Incorrect PIN. Try again.';
+    empPin=''; document.getElementById('pin-display').textContent='____'; return;
+  }
+  document.getElementById('pin-error').textContent='';
+  empPin=''; document.getElementById('pin-display').textContent='____';
+  loadClockPanel(emp);
+}
+
+function loadClockPanel(emp) {
+  const today   = new Date().toISOString().split('T')[0];
+  const nowMin  = toMin(timeNowHM());
+  const shift   = staff.shifts.find(s=>s.empId===emp.id&&s.date===today);
+  const active  = staff.timeLogs.find(l=>l.empId===emp.id&&!l.clockOut);
+  empSession = {emp, shift, overrideGranted:false, geoOverrideGranted:false};
+
+  document.getElementById('emp-login-panel').style.display='none';
+
+  // ── Already clocked in — skip geo, just show clock-out ──
+  if (active) {
+    showClockPanel();
+    document.getElementById('emp-shift-info').textContent =
+      shift ? `Shift: ${fmtTime(shift.start)} – ${fmtTime(shift.end)} · ${shift.sale}` : 'No scheduled shift today';
+    document.getElementById('emp-status-txt').innerHTML = `<span style="color:var(--green);">● Clocked In</span> since ${fmtTS(active.clockIn)}`;
+    const actionBtn = document.getElementById('emp-action-btn');
+    actionBtn.textContent='Clock Out'; actionBtn.style.background='var(--navy)'; actionBtn.style.display='block';
+    document.getElementById('emp-warn').style.display='none';
+    document.getElementById('mgr-override-section').style.display='none';
+    return;
+  }
+
+  // ── Geo check required for clock-in ──
+  if (cfg.geoEnabled && cfg.geoLat && cfg.geoLng) {
+    showGeoPanel(emp, shift);
+    startGeoCheck();
+  } else {
+    showClockPanel();
+    buildClockActions(emp, shift, nowMin);
+  }
+}
+
+function showGeoPanel(emp, shift) {
+  document.getElementById('emp-clock-panel').style.display='none';
+  document.getElementById('emp-geo-panel').style.display='block';
+  document.getElementById('geo-emp-name').textContent = `Hello, ${emp.name.split(' ')[0]}! 👋`;
+  document.getElementById('geo-shift-label').textContent =
+    shift ? `Shift: ${fmtTime(shift.start)} – ${fmtTime(shift.end)} · ${shift.sale}` : 'Verifying your location…';
+  // Reset states
+  document.getElementById('geo-checking-state').style.display='block';
+  document.getElementById('geo-ok-state').style.display='none';
+  document.getElementById('geo-fail-state').style.display='none';
+  document.getElementById('geo-proceed-btn').style.display='none';
+  document.getElementById('geo-retry-btn').style.display='none';
+  document.getElementById('geo-override-section').style.display='none';
+  document.getElementById('geo-mgr-error').textContent='';
+}
+
+function showClockPanel() {
+  document.getElementById('emp-geo-panel').style.display='none';
+  document.getElementById('emp-clock-panel').style.display='block';
+  document.getElementById('emp-greeting').textContent = `Hello, ${empSession.emp.name.split(' ')[0]}! 👋`;
+}
+
+function startGeoCheck() {
+  document.getElementById('geo-checking-state').style.display='block';
+  document.getElementById('geo-ok-state').style.display='none';
+  document.getElementById('geo-fail-state').style.display='none';
+  document.getElementById('geo-proceed-btn').style.display='none';
+  document.getElementById('geo-retry-btn').style.display='none';
+
+  if (!navigator.geolocation) {
+    // No geo support — show override
+    document.getElementById('geo-checking-state').style.display='none';
+    document.getElementById('geo-fail-state').style.display='block';
+    document.getElementById('geo-dist-msg').textContent='Location services not available on this device.';
+    document.getElementById('geo-override-section').style.display='block';
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      document.getElementById('geo-checking-state').style.display='none';
+      const dist = haversine(pos.coords.latitude, pos.coords.longitude, cfg.geoLat, cfg.geoLng);
+      const ft   = Math.round(dist * 3.28084);
+      const r    = cfg.geoRadius || 300;
+
+      if (ft <= r) {
+        document.getElementById('geo-ok-state').style.display='block';
+        document.getElementById('geo-ok-state').textContent = `✅ Location verified — you're ${ft} ft from the sale!`;
+        document.getElementById('geo-proceed-btn').style.display='block';
+        empSession.geoVerifiedDist = ft;
+      } else {
+        document.getElementById('geo-fail-state').style.display='block';
+        document.getElementById('geo-dist-msg').textContent =
+          `You're ${ft.toLocaleString()} ft away — must be within ${r} ft of ${cfg.saleName || 'the sale'}.`;
+        document.getElementById('geo-retry-btn').style.display='block';
+        document.getElementById('geo-override-section').style.display='block';
+      }
+    },
+    err => {
+      document.getElementById('geo-checking-state').style.display='none';
+      const msgs = {1:'Location access denied — please allow location in your browser.', 2:'GPS unavailable. Try again or use manager override.', 3:'Location check timed out.'};
+      document.getElementById('geo-fail-state').style.display='block';
+      document.getElementById('geo-dist-msg').textContent = msgs[err.code] || 'Location error.';
+      document.getElementById('geo-retry-btn').style.display='block';
+      document.getElementById('geo-override-section').style.display='block';
+    },
+    {enableHighAccuracy:true, timeout:12000, maximumAge:0}
+  );
+}
+
+function geoVerified() {
+  // Geo passed — proceed to clock panel
+  empSession.geoCheckPassed = true;
+  showClockPanel();
+  buildClockActions(empSession.emp, empSession.shift, toMin(timeNowHM()));
+}
+
+function doGeoOverride() {
+  const pin = document.getElementById('geo-mgr-pin').value.trim();
+  const mgr = staff.employees.find(e=>e.pin===pin&&e.role==='manager');
+  document.getElementById('geo-mgr-error').textContent='';
+  if (!mgr) { document.getElementById('geo-mgr-error').textContent='✕ Invalid manager PIN.'; return; }
+  empSession.geoOverrideGranted = true;
+  toast(`✅ Location override granted by ${mgr.name}.`);
+  document.getElementById('geo-mgr-pin').value='';
+  showClockPanel();
+  buildClockActions(empSession.emp, empSession.shift, toMin(timeNowHM()));
+}
+
+function haversine(la1, lo1, la2, lo2) {
+  const R=6371000, r=Math.PI/180;
+  const dLa=(la2-la1)*r, dLo=(lo2-lo1)*r;
+  const a=Math.sin(dLa/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dLo/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function buildClockActions(emp, shift, nowMin) {
+  const warn    = document.getElementById('emp-warn');
+  const mgrSec  = document.getElementById('mgr-override-section');
+  const actionBtn = document.getElementById('emp-action-btn');
+  warn.style.display='none'; mgrSec.style.display='none'; actionBtn.style.display='none';
+  document.getElementById('mgr-error').textContent='';
+
+  document.getElementById('emp-status-txt').innerHTML = `<span style="color:var(--amber);">○ Not Clocked In</span>`;
+  actionBtn.textContent='Clock In'; actionBtn.style.background='var(--red)';
+
+  // Geo override note
+  if (empSession.geoOverrideGranted) {
+    warn.style.display='block';
+    warn.innerHTML='📍 Location override approved — clock-in allowed from this location.';
+    warn.style.borderColor='var(--green)'; warn.style.color='var(--green)';
+    warn.style.background='rgba(26,122,58,.1)';
+  }
+
+  // No shift today
+  if (!shift) {
+    document.getElementById('emp-shift-info').textContent = 'No shift scheduled for today';
+    const warnMsg = empSession.geoOverrideGranted
+      ? (warn.innerHTML += '<br>⚠️ Also: no shift scheduled. Manager approval required.')
+      : warn.innerHTML = '⚠️ You have <strong>no shift scheduled for today</strong>. A manager must approve your clock-in.';
+    warn.style.display='block'; warn.style.borderColor=''; warn.style.color='var(--amber)'; warn.style.background='rgba(212,135,10,.14)';
+    mgrSec.style.display='block';
+    return;
+  }
+
+  document.getElementById('emp-shift-info').textContent = `Shift: ${fmtTime(shift.start)} – ${fmtTime(shift.end)} · ${shift.sale}`;
+  const earliest = toMin(shift.start) - cfg.earlyWindow;
+  const latest   = toMin(shift.end)   + cfg.lateWindow;
+
+  if (nowMin < earliest) {
+    const mins = earliest - nowMin;
+    if (!empSession.geoOverrideGranted) { warn.style.display='block'; warn.style.borderColor=''; warn.style.color='var(--amber)'; warn.style.background='rgba(212,135,10,.14)'; }
+    warn.innerHTML = (warn.innerHTML?warn.innerHTML+'<br>':'') + `⏰ Your shift starts at <strong>${fmtTime(shift.start)}</strong>. Clock-in opens in <strong>${mins} minute${mins!==1?'s':''}</strong>. A manager can override this.`;
+    warn.style.display='block';
+    mgrSec.style.display='block';
+  } else if (nowMin > latest) {
+    warn.style.display='block'; warn.style.borderColor=''; warn.style.color='var(--amber)'; warn.style.background='rgba(212,135,10,.14)';
+    warn.innerHTML = '🚫 Your shift window has <strong>passed</strong>. Please contact your manager.';
+    mgrSec.style.display='block';
+  } else {
+    actionBtn.style.display='block';
+  }
+}
+
+function doOverride() {
+  const pin = document.getElementById('mgr-pin').value.trim();
+  const mgr = staff.employees.find(e=>e.pin===pin&&e.role==='manager');
+  if (!mgr) { document.getElementById('mgr-error').textContent='✕ Invalid manager PIN.'; return; }
+  empSession.overrideGranted=true;
+  document.getElementById('mgr-override-section').style.display='none';
+  document.getElementById('emp-warn').innerHTML = `✅ Override approved by <strong>${mgr.name}</strong>.`;
+  document.getElementById('emp-action-btn').style.display='block';
+  document.getElementById('mgr-pin').value='';
+  document.getElementById('mgr-error').textContent='';
+  toast(`✅ Override granted by ${mgr.name}.`);
+}
+
+function doClock() {
+  const {emp, shift} = empSession;
+  const active = staff.timeLogs.find(l=>l.empId===emp.id&&!l.clockOut);
+  const nowISO = new Date().toISOString();
+  const today  = nowISO.split('T')[0];
+  if (active) {
+    active.clockOut = nowISO;
+    toast(`✅ ${emp.name.split(' ')[0]} clocked out at ${fmtTS(nowISO)}`);
+  } else {
+    staff.timeLogs.push({
+      id:staff.nextLogId++, empId:emp.id,
+      shiftId:shift?shift.id:null,
+      date:today, clockIn:nowISO, clockOut:null,
+      override:empSession.overrideGranted,
+      geoOverride:empSession.geoOverrideGranted||false,
+      geoDist:empSession.geoVerifiedDist||null,
+    });
+    const geoNote = empSession.geoOverrideGranted ? ' (location override)' : empSession.geoVerifiedDist ? ` (${empSession.geoVerifiedDist} ft from sale)` : '';
+    toast(`✅ ${emp.name.split(' ')[0]} clocked in at ${fmtTS(nowISO)}${geoNote}`);
+  }
+  renderTimeClock(); renderScheduler(); renderDashboard();
+  empLogout();
+}
+
+function empLogout() {
+  empSession=null; empPin='';
+  document.getElementById('pin-display').textContent='____';
+  document.getElementById('pin-error').textContent='';
+  document.getElementById('emp-login-panel').style.display='block';
+  document.getElementById('emp-clock-panel').style.display='none';
+  document.getElementById('emp-geo-panel').style.display='none';
+  const mp = document.getElementById('mgr-pin'); if (mp) mp.value='';
+  const gp = document.getElementById('geo-mgr-pin'); if (gp) gp.value='';
+}
+
+// ══════════════════════════════════════════════
+// SHARED REPORT UTILITIES
+// ══════════════════════════════════════════════
+function hoursNum(i, o) {
+  if (!i || !o) return 0;
+  return (new Date(o) - new Date(i)) / 3600000;
+}
+function fmtHours(h) {
+  if (h === 0) return '0.00 hrs';
+  return h.toFixed(2) + ' hrs';
+}
+function fmtCost(h, rate) {
+  if (!rate) return '—';
+  return '$' + (h * rate).toFixed(2);
+}
+function fmtDate(d) {
+  return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+function fmtDateShort(iso) {
+  return new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+}
+function exportCSV(rows, filename) {
+  const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download = filename; a.click();
+  toast('⬇ Exported!');
+}
+function printReport(sectionId) {
+  window.print();
+}
+
+// ══════════════════════════════════════════════
+// PAY PERIOD ENGINE
+// ══════════════════════════════════════════════
+let payState = { offset: 0 }; // how many periods back/forward from current
+
+function getPayPeriod(schedule, anchor, offset) {
+  // anchor is a YYYY-MM-DD string representing a known period start
+  const anchorDate = new Date(anchor + 'T12:00:00');
+  let start, end;
+
+  if (schedule === 'weekly') {
+    const ms = 7 * 86400000;
+    start = new Date(anchorDate.getTime() + offset * ms);
+    end   = new Date(start.getTime() + ms - 86400000);
+  } else if (schedule === 'biweekly') {
+    const ms = 14 * 86400000;
+    start = new Date(anchorDate.getTime() + offset * ms);
+    end   = new Date(start.getTime() + ms - 86400000);
+  } else if (schedule === 'semimonthly') {
+    // periods are 1-15 and 16-EOM
+    let d = new Date(anchorDate);
+    d.setMonth(d.getMonth() + Math.floor(offset / 2));
+    if (offset % 2 !== 0) {
+      if (d.getDate() <= 15) { d.setDate(16); }
+      else { d.setMonth(d.getMonth()+1); d.setDate(1); }
+    }
+    start = new Date(d);
+    if (start.getDate() <= 15) {
+      end = new Date(start.getFullYear(), start.getMonth(), 15);
+    } else {
+      end = new Date(start.getFullYear(), start.getMonth()+1, 0);
+    }
+  } else if (schedule === 'monthly') {
+    let d = new Date(anchorDate);
+    d.setMonth(d.getMonth() + offset);
+    start = new Date(d.getFullYear(), d.getMonth(), 1);
+    end   = new Date(d.getFullYear(), d.getMonth()+1, 0);
+  } else {
+    // custom — use UI inputs
+    start = new Date((document.getElementById('pay-from').value||anchor)+'T12:00:00');
+    end   = new Date((document.getElementById('pay-to').value||anchor)+'T12:00:00');
+  }
+  return {
+    start: start.toISOString().split('T')[0],
+    end:   end.toISOString().split('T')[0],
+  };
+}
+
+function getLogsInRange(from, to) {
+  return staff.timeLogs.filter(l => l.date >= from && l.date <= to && l.clockIn && l.clockOut);
+}
+
+// ══════════════════════════════════════════════
+// PAYROLL REPORT
+// ══════════════════════════════════════════════
+function initPayrollReport() {
+  payState.offset = 0;
+  const sched  = cfg.paySchedule || 'biweekly';
+  const anchor = cfg.payAnchor   || new Date().toISOString().split('T')[0];
+  document.getElementById('pay-schedule').value = sched;
+  document.getElementById('pay-anchor').value   = anchor;
+  onPayScheduleChange();
+  renderPayrollReport();
+}
+
+function onPayScheduleChange() {
+  const s = document.getElementById('pay-schedule').value;
+  document.getElementById('pay-custom-row').style.display = s === 'custom' ? 'grid' : 'none';
+  const hints = {
+    weekly:'The Monday your weekly cycle starts from',
+    biweekly:'The Monday your bi-weekly cycle starts from',
+    semimonthly:'The 1st or 16th that begins your current period',
+    monthly:'The first of the month your cycle starts',
+    custom:'',
+  };
+  document.getElementById('pay-anchor-hint').textContent = hints[s]||'';
+  if (s !== 'custom') renderPayrollReport();
+}
+
+function prevPayPeriod() { payState.offset--; renderPayrollReport(); }
+function nextPayPeriod() { payState.offset++; renderPayrollReport(); }
+
+function renderPayrollReport() {
+  const sched  = document.getElementById('pay-schedule').value;
+  const anchor = document.getElementById('pay-anchor').value || cfg.payAnchor || new Date().toISOString().split('T')[0];
+  const {start, end} = getPayPeriod(sched, anchor, payState.offset);
+
+  document.getElementById('pay-period-lbl').textContent = `${fmtDate(start)} – ${fmtDate(end)}`;
+
+  const logs = getLogsInRange(start, end);
+  const body = document.getElementById('payroll-report-body');
+
+  if (!logs.length) {
+    body.innerHTML = `<div style="padding:2.5rem;text-align:center;background:var(--white);border:1px solid var(--light);color:var(--mid);">No time records found for this pay period.</div>`;
+    return;
+  }
+
+  // Group by employee
+  let grandHours = 0, grandCost = 0, grandHasCost = false;
+  const empBlocks = staff.employees.map(emp => {
+    const empLogs = logs.filter(l => l.empId === emp.id);
+    if (!empLogs.length) return '';
+    const totalH = empLogs.reduce((s,l) => s + hoursNum(l.clockIn, l.clockOut), 0);
+    const cost   = emp.rate ? totalH * emp.rate : null;
+    grandHours  += totalH;
+    if (cost !== null) { grandCost += cost; grandHasCost = true; }
+
+    // Group by job
+    const byJob = {};
+    empLogs.forEach(l => {
+      const job = l.sale || 'Unassigned';
+      if (!byJob[job]) byJob[job] = 0;
+      byJob[job] += hoursNum(l.clockIn, l.clockOut);
+    });
+
+    const jobRows = Object.entries(byJob).map(([job,h]) =>
+      `<div class="rpt-row">
+        <span class="rpt-lbl">📍 ${job}</span>
+        <span class="rpt-val">${fmtHours(h)}${emp.rate ? ' · '+fmtCost(h,emp.rate) : ''}</span>
+      </div>`).join('');
+
+    return `<div class="rpt-block">
+      <div class="rpt-hdr">
+        <div class="rpt-hdr-name">${emp.name}</div>
+        <div class="rpt-hdr-meta">
+          <span>${emp.role}</span>
+          ${emp.rate ? `<span>$${Number(emp.rate).toFixed(2)}/hr</span>` : ''}
+          <span>${empLogs.length} shift${empLogs.length!==1?'s':''}</span>
+        </div>
+      </div>
+      <div class="rpt-detail">${jobRows}</div>
+      <div class="rpt-total">
+        <span>Total Hours</span>
+        <span>${fmtHours(totalH)}</span>
+      </div>
+      ${emp.rate ? `<div class="rpt-total" style="background:var(--green-pale);color:var(--green);">
+        <span>Total Pay</span><span>${fmtCost(totalH,emp.rate)}</span>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="pay-period-bar">
+      <div>
+        <div class="pay-period-bar-lbl">Pay Period: ${fmtDate(start)} – ${fmtDate(end)}</div>
+        <div class="pay-period-bar-sub">${sched.charAt(0).toUpperCase()+sched.slice(1)} · ${staff.employees.filter(e=>logs.some(l=>l.empId===e.id)).length} employees</div>
+      </div>
+    </div>
+    <div class="rpt-summary-grid">
+      <div class="rpt-stat green">
+        <div class="rpt-stat-n">${fmtHours(grandHours)}</div>
+        <div class="rpt-stat-l">Total Hours</div>
+      </div>
+      <div class="rpt-stat amber">
+        <div class="rpt-stat-n">${grandHasCost ? '$'+grandCost.toFixed(2) : '—'}</div>
+        <div class="rpt-stat-l">Total Labor Cost</div>
+      </div>
+      <div class="rpt-stat">
+        <div class="rpt-stat-n">${logs.length}</div>
+        <div class="rpt-stat-l">Shift Records</div>
+      </div>
+    </div>
+    ${empBlocks}`;
+}
+
+function exportPayrollCSV() {
+  const sched  = document.getElementById('pay-schedule').value;
+  const anchor = document.getElementById('pay-anchor').value || cfg.payAnchor || new Date().toISOString().split('T')[0];
+  const {start, end} = getPayPeriod(sched, anchor, payState.offset);
+  const logs = getLogsInRange(start, end);
+  const rows = [['Employee','Role','Rate/hr','Job','Date','Hours','Pay']];
+  logs.forEach(l => {
+    const emp = staff.employees.find(e=>e.id===l.empId)||{name:'Unknown',role:'',rate:0};
+    const h = hoursNum(l.clockIn, l.clockOut);
+    rows.push([emp.name, emp.role, emp.rate?'$'+emp.rate.toFixed(2):'', l.sale||'', l.date, h.toFixed(2), emp.rate?(h*emp.rate).toFixed(2):'']);
+  });
+  // summary row per employee
+  rows.push([]);
+  rows.push(['SUMMARY','','','','','','']);
+  staff.employees.forEach(emp => {
+    const empLogs = logs.filter(l=>l.empId===emp.id);
+    if (!empLogs.length) return;
+    const h = empLogs.reduce((s,l)=>s+hoursNum(l.clockIn,l.clockOut),0);
+    rows.push([emp.name,'','','',`Total ${emp.name}`,h.toFixed(2),emp.rate?(h*emp.rate).toFixed(2):'']);
+  });
+  exportCSV(rows, `payroll-${start}-to-${end}.csv`);
+}
+
+// ══════════════════════════════════════════════
+// EMPLOYEE REPORT
+// ══════════════════════════════════════════════
+function initEmployeeReport() {
+  const sel = document.getElementById('er-emp');
+  sel.innerHTML = '<option value="">— All Employees —</option>' +
+    staff.employees.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');
+  // Default: last 30 days
+  const to   = new Date().toISOString().split('T')[0];
+  const from = new Date(Date.now()-30*86400000).toISOString().split('T')[0];
+  document.getElementById('er-from').value = from;
+  document.getElementById('er-to').value   = to;
+  renderEmployeeReport();
+}
+
+function renderEmployeeReport() {
+  const empId = document.getElementById('er-emp').value;
+  const from  = document.getElementById('er-from').value;
+  const to    = document.getElementById('er-to').value;
+  if (!from || !to) return;
+  const body = document.getElementById('employee-report-body');
+
+  let logs = getLogsInRange(from, to);
+  if (empId) logs = logs.filter(l => l.empId === parseInt(empId));
+  const empsToShow = empId
+    ? staff.employees.filter(e=>e.id===parseInt(empId))
+    : staff.employees.filter(e=>logs.some(l=>l.empId===e.id));
+
+  if (!logs.length) {
+    body.innerHTML = `<div style="padding:2.5rem;text-align:center;background:var(--white);border:1px solid var(--light);color:var(--mid);">No records found for the selected range.</div>`;
+    return;
+  }
+
+  let grandHours = 0, grandCost = 0;
+  const blocks = empsToShow.map(emp => {
+    const empLogs = [...logs.filter(l=>l.empId===emp.id)].sort((a,b)=>a.date.localeCompare(b.date));
+    if (!empLogs.length) return '';
+    const totalH = empLogs.reduce((s,l)=>s+hoursNum(l.clockIn,l.clockOut),0);
+    const cost   = emp.rate ? totalH * emp.rate : null;
+    grandHours += totalH;
+    if (cost) grandCost += cost;
+
+    const byJob = {};
+    empLogs.forEach(l => {
+      const job = l.sale||'Unassigned';
+      if (!byJob[job]) byJob[job] = {hours:0, shifts:0};
+      byJob[job].hours  += hoursNum(l.clockIn,l.clockOut);
+      byJob[job].shifts += 1;
+    });
+
+    const detailRows = empLogs.map(l => {
+      const h = hoursNum(l.clockIn,l.clockOut);
+      return `<div class="rpt-row">
+        <span class="rpt-lbl">${fmtDateShort(l.clockIn)} · ${l.sale||'No job'}</span>
+        <span style="color:var(--gray);font-size:.75rem;">${fmtTS(l.clockIn)} – ${fmtTS(l.clockOut)}</span>
+        <span class="rpt-val">${fmtHours(h)}${emp.rate?' · '+fmtCost(h,emp.rate):''}</span>
+      </div>`;
+    }).join('');
+
+    const jobSummary = Object.entries(byJob).map(([job,d])=>
+      `<div class="rpt-row" style="background:var(--off);">
+        <span class="rpt-lbl" style="font-weight:600;">📍 ${job}</span>
+        <span style="color:var(--gray);font-size:.75rem;">${d.shifts} shift${d.shifts!==1?'s':''}</span>
+        <span class="rpt-val">${fmtHours(d.hours)}</span>
+      </div>`).join('');
+
+    return `<div class="rpt-block">
+      <div class="rpt-hdr">
+        <div class="rpt-hdr-name">${emp.name}</div>
+        <div class="rpt-hdr-meta">
+          <span>${emp.role}</span>
+          ${emp.rate?`<span>$${Number(emp.rate).toFixed(2)}/hr</span>`:''}
+          <span>${empLogs.length} shift${empLogs.length!==1?'s':''}</span>
+        </div>
+      </div>
+      <div style="background:var(--off);padding:.4rem 1.1rem;font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mid);">By Job</div>
+      <div class="rpt-detail">${jobSummary}</div>
+      <div style="background:var(--off);padding:.4rem 1.1rem;font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mid);">Shift Detail</div>
+      <div class="rpt-detail">${detailRows}</div>
+      <div class="rpt-total"><span>Total Hours</span><span>${fmtHours(totalH)}</span></div>
+      ${emp.rate?`<div class="rpt-total" style="background:var(--green-pale);color:var(--green);"><span>Total Pay</span><span>${fmtCost(totalH,emp.rate)}</span></div>`:''}
+    </div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="rpt-summary-grid">
+      <div class="rpt-stat green"><div class="rpt-stat-n">${fmtHours(grandHours)}</div><div class="rpt-stat-l">Total Hours</div></div>
+      <div class="rpt-stat amber"><div class="rpt-stat-n">${grandCost?'$'+grandCost.toFixed(2):'—'}</div><div class="rpt-stat-l">Total Cost</div></div>
+      <div class="rpt-stat"><div class="rpt-stat-n">${logs.length}</div><div class="rpt-stat-l">Shift Records</div></div>
+    </div>
+    ${blocks}`;
+}
+
+function exportEmployeeCSV() {
+  const empId = document.getElementById('er-emp').value;
+  const from  = document.getElementById('er-from').value;
+  const to    = document.getElementById('er-to').value;
+  let logs = getLogsInRange(from, to);
+  if (empId) logs = logs.filter(l=>l.empId===parseInt(empId));
+  const rows = [['Employee','Role','Rate/hr','Job','Date','Clock In','Clock Out','Hours','Pay']];
+  logs.sort((a,b)=>a.date.localeCompare(b.date)).forEach(l=>{
+    const emp = staff.employees.find(e=>e.id===l.empId)||{name:'Unknown',role:'',rate:0};
+    const h = hoursNum(l.clockIn,l.clockOut);
+    rows.push([emp.name,emp.role,emp.rate?'$'+emp.rate.toFixed(2):'',l.sale||'',l.date,fmtTS(l.clockIn),fmtTS(l.clockOut),h.toFixed(2),emp.rate?(h*emp.rate).toFixed(2):'']);
+  });
+  exportCSV(rows, `employee-report-${from}-to-${to}.csv`);
+}
+
+// ══════════════════════════════════════════════
+// JOB REPORT
+// ══════════════════════════════════════════════
+function initJobReport() {
+  // Populate job dropdown from all sales on logs and shifts
+  const allJobs = [...new Set([
+    ...staff.timeLogs.map(l=>l.sale||'Unassigned'),
+    ...staff.shifts.map(s=>s.sale||'Unassigned'),
+  ])].sort();
+  const sel = document.getElementById('jr-job');
+  sel.innerHTML = '<option value="">— All Jobs —</option>' +
+    allJobs.map(j=>`<option value="${j}">${j}</option>`).join('');
+  // Default: last 60 days
+  const to   = new Date().toISOString().split('T')[0];
+  const from = new Date(Date.now()-60*86400000).toISOString().split('T')[0];
+  document.getElementById('jr-from').value = from;
+  document.getElementById('jr-to').value   = to;
+  renderJobReport();
+}
+
+function renderJobReport() {
+  const jobFilter = document.getElementById('jr-job').value;
+  const from      = document.getElementById('jr-from').value;
+  const to        = document.getElementById('jr-to').value;
+  if (!from || !to) return;
+  const body = document.getElementById('job-report-body');
+
+  let logs = getLogsInRange(from, to);
+  if (jobFilter) logs = logs.filter(l=>(l.sale||'Unassigned')===jobFilter);
+
+  if (!logs.length) {
+    body.innerHTML = `<div style="padding:2.5rem;text-align:center;background:var(--white);border:1px solid var(--light);color:var(--mid);">No records found.</div>`;
+    return;
+  }
+
+  // Group by job
+  const jobs = {};
+  logs.forEach(l => {
+    const job = l.sale||'Unassigned';
+    if (!jobs[job]) jobs[job] = [];
+    jobs[job].push(l);
+  });
+
+  let grandHours = 0, grandCost = 0;
+  const jobBlocks = Object.entries(jobs).sort().map(([job,jLogs])=>{
+    const totalH = jLogs.reduce((s,l)=>s+hoursNum(l.clockIn,l.clockOut),0);
+    grandHours += totalH;
+
+    // Per-employee breakdown
+    const byEmp = {};
+    jLogs.forEach(l=>{
+      if (!byEmp[l.empId]) byEmp[l.empId]={hours:0,shifts:0};
+      byEmp[l.empId].hours  += hoursNum(l.clockIn,l.clockOut);
+      byEmp[l.empId].shifts += 1;
+    });
+
+    let jobCost = 0;
+    const empRows = Object.entries(byEmp).map(([eid,d])=>{
+      const emp = staff.employees.find(e=>e.id===parseInt(eid));
+      const cost = emp?.rate ? d.hours * emp.rate : null;
+      if (cost) jobCost += cost;
+      return `<div class="rpt-row">
+        <span class="rpt-lbl">${emp?emp.name:'Unknown'}</span>
+        <span style="color:var(--gray);font-size:.75rem;">${d.shifts} shift${d.shifts!==1?'s':''}</span>
+        <span class="rpt-val">${fmtHours(d.hours)}${emp?.rate?' · '+fmtCost(d.hours,emp.rate):''}</span>
+      </div>`;
+    }).join('');
+    grandCost += jobCost;
+
+    return `<div class="rpt-block">
+      <div class="rpt-hdr">
+        <div class="rpt-hdr-name">📍 ${job}</div>
+        <div class="rpt-hdr-meta">
+          <span>${jLogs.length} shift${jLogs.length!==1?'s':''}</span>
+          <span>${Object.keys(byEmp).length} employee${Object.keys(byEmp).length!==1?'s':''}</span>
+        </div>
+      </div>
+      <div class="rpt-detail">${empRows}</div>
+      <div class="rpt-total"><span>Total Hours</span><span>${fmtHours(totalH)}</span></div>
+      ${jobCost?`<div class="rpt-total" style="background:var(--green-pale);color:var(--green);"><span>Total Labor Cost</span><span>$${jobCost.toFixed(2)}</span></div>`:''}
+    </div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="rpt-summary-grid">
+      <div class="rpt-stat green"><div class="rpt-stat-n">${fmtHours(grandHours)}</div><div class="rpt-stat-l">Total Hours</div></div>
+      <div class="rpt-stat amber"><div class="rpt-stat-n">${grandCost?'$'+grandCost.toFixed(2):'—'}</div><div class="rpt-stat-l">Total Labor Cost</div></div>
+      <div class="rpt-stat"><div class="rpt-stat-n">${Object.keys(jobs).length}</div><div class="rpt-stat-l">Jobs</div></div>
+    </div>
+    ${jobBlocks}`;
+}
+
+function exportJobCSV() {
+  const jobFilter = document.getElementById('jr-job').value;
+  const from      = document.getElementById('jr-from').value;
+  const to        = document.getElementById('jr-to').value;
+  let logs = getLogsInRange(from, to);
+  if (jobFilter) logs = logs.filter(l=>(l.sale||'Unassigned')===jobFilter);
+  const rows = [['Job','Employee','Date','Hours','Labor Cost']];
+  const jobs = {};
+  logs.forEach(l=>{
+    const job = l.sale||'Unassigned';
+    if(!jobs[job]) jobs[job]=[];
+    jobs[job].push(l);
+  });
+  Object.entries(jobs).sort().forEach(([job,jLogs])=>{
+    const byEmp={};
+    jLogs.forEach(l=>{if(!byEmp[l.empId])byEmp[l.empId]=0;byEmp[l.empId]+=hoursNum(l.clockIn,l.clockOut);});
+    Object.entries(byEmp).forEach(([eid,h])=>{
+      const emp=staff.employees.find(e=>e.id===parseInt(eid));
+      rows.push([job,emp?emp.name:'Unknown','',h.toFixed(2),emp?.rate?(h*emp.rate).toFixed(2):'']);
+    });
+    const totalH=jLogs.reduce((s,l)=>s+hoursNum(l.clockIn,l.clockOut),0);
+    rows.push([`TOTAL — ${job}`,'','',totalH.toFixed(2),'']);
+    rows.push([]);
+  });
+  exportCSV(rows, `job-report-${from}-to-${to}.csv`);
+}
+
+// ══════════════════════════════════════════════
+// JOB CATEGORIES
+// ══════════════════════════════════════════════
+const DEFAULT_CATS = [
+  {id:'c1', name:'Cashier',     color:'#1B2A4A', scope:'default', job:'', notes:'Checkout and payment processing'},
+  {id:'c2', name:'Setup',       color:'#d4870a', scope:'default', job:'', notes:'Setup and staging before the sale'},
+  {id:'c3', name:'Sales',       color:'#C0392B', scope:'default', job:'', notes:'Floor sales and customer assistance'},
+  {id:'c4', name:'Marketing',   color:'#6B3FA0', scope:'default', job:'', notes:'Social media, signage and promotion'},
+  {id:'c5', name:'Photography', color:'#0077b6', scope:'default', job:'', notes:'Item photography and catalog'},
+  {id:'c6', name:'Clear-Out',   color:'#2d6a4f', scope:'default', job:'', notes:'End-of-sale removal and clean-out'},
+  {id:'c7', name:'Moving',      color:'#6d4c41', scope:'default', job:'', notes:'Furniture moving and hauling'},
+  {id:'c8', name:'Movers',      color:'#457b9d', scope:'default', job:'', notes:'Heavy lifting and transport crew'},
+];
+
+let cats = JSON.parse(JSON.stringify(DEFAULT_CATS)); // mutable copy
+let editCatId = null;
+let selectedCatColor = '#1B2A4A';
+let catNextId = 20;
+
+function getCatsForJob(jobName) {
+  const defaults = cats.filter(c => c.scope === 'default');
+  const specific = jobName ? cats.filter(c => c.scope === 'job' && c.job === jobName) : [];
+  return [...defaults, ...specific];
+}
+
+function catById(id) { return cats.find(c => c.id === id); }
+
+function catBadgeHtml(catId) {
+  const c = catById(catId);
+  if (!c) return '<span style="color:var(--mid);font-size:.7rem;">—</span>';
+  return `<span class="cat-badge" style="background:${c.color};">${c.name}</span>`;
+}
+
+// ── Render default categories list ──
+function renderDefaultCats() {
+  const el = document.getElementById('default-cats-list');
+  const defs = cats.filter(c => c.scope === 'default');
+  if (!defs.length) {
+    el.innerHTML = '<div style="color:var(--mid);font-size:.82rem;padding:.4rem 0;">No default categories.</div>';
+    return;
+  }
+  el.innerHTML = defs.map(c => `
+    <div class="cat-row">
+      <span class="cat-badge" style="background:${c.color};">${c.name}</span>
+      <span class="cat-row-name">${c.name}</span>
+      ${c.notes ? `<span class="cat-row-notes">${c.notes}</span>` : ''}
+      <div class="act">
+        <button class="abtn ab-outline ab-sm" onclick="editCat('${c.id}')">✏️</button>
+        <button class="abtn ab-sm" style="background:var(--red-pale);color:var(--red);" onclick="deleteCat('${c.id}')">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+// ── Render job-specific cats ──
+function renderCatsByJob() {
+  const jobFilter = document.getElementById('cat-job-filter').value;
+  const el = document.getElementById('job-cats-list');
+  let list = cats.filter(c => c.scope === 'job');
+  if (jobFilter) list = list.filter(c => c.job === jobFilter);
+  if (!list.length) {
+    el.innerHTML = '<div style="color:var(--mid);font-size:.82rem;padding:.4rem 0;">No job-specific categories yet. Use <strong>+ Add Category</strong> and set scope to "Specific Job Only".</div>';
+    return;
+  }
+  el.innerHTML = list.map(c => `
+    <div class="cat-row">
+      <span class="cat-badge" style="background:${c.color};">${c.name}</span>
+      <span class="cat-row-name">${c.name}</span>
+      <span class="cat-row-scope">📍 ${c.job}</span>
+      ${c.notes ? `<span class="cat-row-notes">${c.notes}</span>` : ''}
+      <div class="act">
+        <button class="abtn ab-outline ab-sm" onclick="editCat('${c.id}')">✏️</button>
+        <button class="abtn ab-sm" style="background:var(--red-pale);color:var(--red);" onclick="deleteCat('${c.id}')">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderCatPanel() {
+  // Populate job filter dropdown from all known jobs
+  const allJobs = [...new Set([
+    ...staff.shifts.map(s => s.sale).filter(Boolean),
+    ...cats.filter(c => c.scope === 'job').map(c => c.job).filter(Boolean),
+  ])].sort();
+  const jobSel = document.getElementById('cat-job-filter');
+  const cur = jobSel.value;
+  jobSel.innerHTML = '<option value="">— All Jobs —</option>' +
+    allJobs.map(j => `<option value="${j}" ${j===cur?'selected':''}>${j}</option>`).join('');
+  renderDefaultCats();
+  renderCatsByJob();
+}
+
+function resetDefaultCats() {
+  if (!confirm('Reset all default categories to the built-in list? Job-specific categories will be kept.')) return;
+  cats = cats.filter(c => c.scope === 'job');
+  cats.unshift(...JSON.parse(JSON.stringify(DEFAULT_CATS)));
+  renderCatPanel();
+  toast('✅ Default categories reset.');
+}
+
+// ── Add/Edit category modal ──
+function openCatModal(id) {
+  editCatId = id || null;
+  const c = id ? catById(id) : null;
+  document.getElementById('cat-modal-title').textContent = id ? 'Edit Category' : 'Add Category';
+  document.getElementById('mc-name').value  = c?.name  || '';
+  document.getElementById('mc-notes').value = c?.notes || '';
+  document.getElementById('mc-scope').value = c?.scope || 'default';
+  selectedCatColor = c?.color || '#1B2A4A';
+
+  // Color picker
+  document.querySelectorAll('.cat-color-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.color === selectedCatColor);
+  });
+
+  // Job scope
+  toggleJobScope();
+  const allJobs = [...new Set(staff.shifts.map(s=>s.sale).filter(Boolean))].sort();
+  const jobSel = document.getElementById('mc-job');
+  jobSel.innerHTML = '<option value="">— Select job —</option>' +
+    allJobs.map(j => `<option value="${j}" ${j===c?.job?'selected':''}>${j}</option>`).join('');
+  if (c?.job) jobSel.value = c.job;
+
+  openModal('modal-cat');
+}
+
+function editCat(id) { openCatModal(id); }
+
+function toggleJobScope() {
+  const isJob = document.getElementById('mc-scope').value === 'job';
+  document.getElementById('mc-job-wrap').style.display = isJob ? 'block' : 'none';
+}
+
+function selectCatColor(btn, color) {
+  selectedCatColor = color;
+  document.querySelectorAll('.cat-color-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function saveCat() {
+  const name  = document.getElementById('mc-name').value.trim();
+  const scope = document.getElementById('mc-scope').value;
+  const job   = scope === 'job' ? document.getElementById('mc-job').value : '';
+  const notes = document.getElementById('mc-notes').value.trim();
+  if (!name) { toast('⚠️ Category name required.'); return; }
+  if (scope === 'job' && !job) { toast('⚠️ Please select a job for this category.'); return; }
+
+  if (editCatId) {
+    const c = catById(editCatId);
+    Object.assign(c, {name, color:selectedCatColor, scope, job, notes});
+    toast('✅ Category updated.');
+  } else {
+    cats.push({id:'c'+(catNextId++), name, color:selectedCatColor, scope, job, notes});
+    toast('✅ Category added.');
+  }
+  closeModal('modal-cat');
+  renderCatPanel();
+}
+
+function deleteCat(id) {
+  if (!confirm('Remove this category?')) return;
+  cats = cats.filter(c => c.id !== id);
+  renderCatPanel();
+  toast('Category removed.');
+}
+
+// ── Refresh shift modal category dropdown based on job name ──
+function refreshShiftCats() {
+  const job = document.getElementById('m-sale')?.value?.trim() || '';
+  const sel = document.getElementById('m-category');
+  const cur = sel?.value;
+  const available = getCatsForJob(job);
+  if (sel) {
+    sel.innerHTML = '<option value="">— Select a category —</option>' +
+      available.map(c => `<option value="${c.id}" ${c.id===cur?'selected':''}>${c.name}${c.scope==='job'?' ★':''}</option>`).join('');
+  }
+}
+
+// ══════════════════════════════════════════════
+// JOB CATEGORIES
+// ══════════════════════════════════════════════
+
+// Built-in default categories (always available)
+const BUILT_IN_DEFAULTS = [
+  {id:'cashier',      name:'Cashier',       color:'#1a7a3a', notes:'Checkout and payment processing'},
+  {id:'setup',        name:'Setup',         color:'#1B2A4A', notes:'Pre-sale setup and staging'},
+  {id:'sales',        name:'Sales Floor',   color:'#C0392B', notes:'Assisting customers on the sales floor'},
+  {id:'photography',  name:'Photography',   color:'#0077b6', notes:'Item photography and cataloging'},
+  {id:'marketing',    name:'Marketing',     color:'#6B3FA0', notes:'Social media and promotional work'},
+  {id:'clearout',     name:'Clear-Out',     color:'#6d4c41', notes:'End-of-sale removal and hauling'},
+  {id:'movers',       name:'Movers',        color:'#d4870a', notes:'Furniture and large item moving'},
+  {id:'other',        name:'Other',         color:'#787068', notes:'Miscellaneous duties'},
+];
+
+// User-editable category state
+if (!cfg.categories)        cfg.categories        = [];  // extra default cats manager adds
+if (!cfg.jobCategories)     cfg.jobCategories     = {};  // { jobName: [{id,name,color,notes}] }
+if (!cfg.catEditId)         cfg.catEditId         = null;
+if (!cfg.selectedCatColor)  cfg.selectedCatColor  = '#1B2A4A';
+
+function getAllDefaultCats() {
+  // Built-ins + any manager-added defaults
+  return [...BUILT_IN_DEFAULTS, ...cfg.categories.filter(c=>c.scope==='default')];
+}
+
+function getCatsForJob(jobName) {
+  if (!jobName) return getAllDefaultCats();
+  const jobSpecific = (cfg.jobCategories[jobName] || []);
+  return [...getAllDefaultCats(), ...jobSpecific];
+}
+
+// ── Panel init ──
+function initCatPanel() {
+  populateCatJobFilter();
+  renderDefaultCats();
+  renderCatsByJob();
+}
+
+function populateCatJobFilter() {
+  const jobs = [...new Set([
+    ...staff.shifts.map(s=>s.sale||'Unassigned'),
+    ...staff.timeLogs.map(l=>l.sale||'Unassigned'),
+    ...Object.keys(cfg.jobCategories),
+  ])].filter(Boolean).sort();
+  const sel = document.getElementById('cat-job-filter');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">— All Jobs —</option>' +
+    jobs.map(j=>`<option value="${j}"${j===cur?' selected':''}>${j}</option>`).join('');
+  // Also populate the mc-job dropdown in modal
+  const mj = document.getElementById('mc-job');
+  if (mj) {
+    mj.innerHTML = '<option value="">— Select job —</option>' +
+      jobs.map(j=>`<option value="${j}">${j}</option>`).join('');
+  }
+}
+
+// ── Default cats list ──
+function renderDefaultCats() {
+  const el = document.getElementById('default-cats-list');
+  const all = getAllDefaultCats();
+  if (!all.length) { el.innerHTML='<div style="color:var(--mid);font-size:.82rem;padding:.4rem 0;">No default categories.</div>'; return; }
+  el.innerHTML = all.map(c => {
+    const isBuiltIn = BUILT_IN_DEFAULTS.some(b=>b.id===c.id);
+    return `<div class="cat-row">
+      <span class="cat-badge" style="background:${c.color};">${c.name}</span>
+      <span class="cat-row-name">${c.name}</span>
+      ${c.notes ? `<span class="cat-row-notes">${c.notes}</span>` : ''}
+      <div class="act" style="margin-left:auto;">
+        ${!isBuiltIn ? `<button class="abtn ab-outline ab-sm" onclick="editCat('default','${c.id}')">✏️</button>
+        <button class="abtn ab-sm" style="background:var(--red-pale);color:var(--red);" onclick="deleteCat('default','${c.id}')">✕</button>` : 
+        `<span style="font-size:.65rem;color:var(--mid);font-style:italic;">built-in</span>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function resetDefaultCats() {
+  if (!confirm('Remove all manager-added default categories? Built-in defaults are always kept.')) return;
+  cfg.categories = cfg.categories.filter(c=>c.scope!=='default');
+  renderDefaultCats();
+  toast('Default categories reset.');
+}
+
+// ── Job-specific cats ──
+function renderCatsByJob() {
+  const filter = document.getElementById('cat-job-filter').value;
+  const el = document.getElementById('job-cats-list');
+  const jobs = filter ? [filter] : Object.keys(cfg.jobCategories).sort();
+
+  if (!jobs.length || (filter && !cfg.jobCategories[filter]?.length)) {
+    el.innerHTML = `<div style="color:var(--mid);font-size:.82rem;padding:.6rem 0;">
+      No job-specific categories yet.
+      ${filter ? `<button class="abtn ab-outline ab-sm" style="margin-left:.5rem;" onclick="openCatModalForJob('${filter}')">+ Add for ${filter}</button>` : ''}
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = jobs.map(job => {
+    const cats = cfg.jobCategories[job] || [];
+    if (!cats.length) return '';
+    return `<div style="margin-bottom:1rem;">
+      <div style="font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray);margin-bottom:.4rem;">📍 ${job}</div>
+      ${cats.map(c=>`<div class="cat-row">
+        <span class="cat-badge" style="background:${c.color};">${c.name}</span>
+        <span class="cat-row-name">${c.name}</span>
+        ${c.notes?`<span class="cat-row-notes">${c.notes}</span>`:''}
+        <div class="act" style="margin-left:auto;">
+          <button class="abtn ab-outline ab-sm" onclick="editCat('${job}','${c.id}')">✏️</button>
+          <button class="abtn ab-sm" style="background:var(--red-pale);color:var(--red);" onclick="deleteCat('${job}','${c.id}')">✕</button>
+        </div>
+      </div>`).join('')}
+      <button class="abtn ab-outline ab-sm" style="margin-top:.4rem;" onclick="openCatModalForJob('${job}')">+ Add to ${job}</button>
+    </div>`;
+  }).join('');
+}
+
+// ── Modal: open / close ──
+function openCatModal() {
+  cfg.catEditId = null;
+  document.getElementById('cat-modal-title').textContent = 'Add Category';
+  document.getElementById('mc-name').value = '';
+  document.getElementById('mc-notes').value = '';
+  document.getElementById('mc-scope').value = 'default';
+  document.getElementById('mc-job-wrap').style.display = 'none';
+  document.getElementById('mc-job').value = '';
+  cfg.selectedCatColor = '#1B2A4A';
+  document.querySelectorAll('.cat-color-btn').forEach(b=>b.classList.toggle('on', b.dataset.color==='#1B2A4A'));
+  populateCatJobFilter();
+  openModal('modal-cat');
+}
+
+function openCatModalForJob(jobName) {
+  openCatModal();
+  document.getElementById('mc-scope').value = 'job';
+  toggleJobScope();
+  document.getElementById('mc-job').value = jobName;
+}
+
+function toggleJobScope() {
+  const isJob = document.getElementById('mc-scope').value === 'job';
+  document.getElementById('mc-job-wrap').style.display = isJob ? 'block' : 'none';
+}
+
+function selectCatColor(btn, color) {
+  document.querySelectorAll('.cat-color-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  cfg.selectedCatColor = color;
+}
+
+function editCat(scope, id) {
+  // scope is 'default' or a job name
+  let cat;
+  if (scope === 'default') {
+    cat = cfg.categories.find(c=>c.id===id);
+  } else {
+    cat = (cfg.jobCategories[scope]||[]).find(c=>c.id===id);
+  }
+  if (!cat) return;
+  cfg.catEditId = {scope, id};
+  document.getElementById('cat-modal-title').textContent = 'Edit Category';
+  document.getElementById('mc-name').value = cat.name;
+  document.getElementById('mc-notes').value = cat.notes||'';
+  document.getElementById('mc-scope').value = scope==='default'?'default':'job';
+  toggleJobScope();
+  if (scope !== 'default') document.getElementById('mc-job').value = scope;
+  cfg.selectedCatColor = cat.color;
+  document.querySelectorAll('.cat-color-btn').forEach(b=>b.classList.toggle('on', b.dataset.color===cat.color));
+  populateCatJobFilter();
+  openModal('modal-cat');
+}
+
+function saveCat() {
+  const name  = document.getElementById('mc-name').value.trim();
+  const notes = document.getElementById('mc-notes').value.trim();
+  const scope = document.getElementById('mc-scope').value;
+  const job   = document.getElementById('mc-job').value.trim();
+  if (!name) { toast('⚠️ Category name is required.'); return; }
+  if (scope === 'job' && !job) { toast('⚠️ Select a job for this category.'); return; }
+
+  const cat = {
+    id: cfg.catEditId?.id || ('cat_'+Date.now()),
+    name, notes,
+    color: cfg.selectedCatColor || '#1B2A4A',
+    scope,
+  };
+
+  if (cfg.catEditId) {
+    const {scope:oldScope, id} = cfg.catEditId;
+    if (oldScope === 'default') {
+      cfg.categories = cfg.categories.filter(c=>c.id!==id);
+    } else {
+      cfg.jobCategories[oldScope] = (cfg.jobCategories[oldScope]||[]).filter(c=>c.id!==id);
+    }
+  }
+
+  if (scope === 'default') {
+    cfg.categories.push(cat);
+  } else {
+    if (!cfg.jobCategories[job]) cfg.jobCategories[job] = [];
+    cfg.jobCategories[job].push(cat);
+  }
+
+  cfg.catEditId = null;
+  closeModal('modal-cat');
+  renderDefaultCats();
+  renderCatsByJob();
+  refreshShiftCats();
+  toast(`✅ Category "${name}" saved!`);
+}
+
+function deleteCat(scope, id) {
+  if (!confirm('Remove this category?')) return;
+  if (scope === 'default') {
+    cfg.categories = cfg.categories.filter(c=>c.id!==id);
+    renderDefaultCats();
+  } else {
+    cfg.jobCategories[scope] = (cfg.jobCategories[scope]||[]).filter(c=>c.id!==id);
+    renderCatsByJob();
+  }
+  refreshShiftCats();
+  toast('Category removed.');
+}
+
+// ── Shift modal: populate the category dropdown ──
+function refreshShiftCats() {
+  const jobName = document.getElementById('m-sale')?.value?.trim() || '';
+  const cats    = getCatsForJob(jobName);
+  const sel     = document.getElementById('m-category');
+  const cur     = sel.value;
+  sel.innerHTML = '<option value="">— Select a category —</option>' +
+    cats.map(c=>`<option value="${c.name}"${c.name===cur?' selected':''}>${c.name}${c.scope==='job'?' ★':''}</option>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+
+// Seed some job-specific demo categories so the panel isn't empty
+cfg.jobCategories['Hartwell Estate']     = [{id:'cat_hw1', name:'Estate Lead',  color:'#C0392B', scope:'job', notes:'Senior on-site supervisor for Hartwell jobs'}];
+cfg.jobCategories['Ashford Collection']  = [{id:'cat_ac1', name:'Art Handler',  color:'#0077b6', scope:'job', notes:'Handling and staging fragile art and collectibles'}];
+
+renderDashboard();
+renderRoster();
+refreshShiftCats();
+</script>
+</body>
+</html>
